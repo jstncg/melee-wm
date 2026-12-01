@@ -31,7 +31,7 @@ $PY /workspace/verify_ft.py --selfcheck 2>&1 | tee -a $LOG
 
 log "STAGE baseline audit"
 $PY /workspace/codec_audit.py --ckpt $BASE --clips 40 2>&1 | grep -E "PSNR|LPIPS|gap" | tee -a $LOG
-BASE_CHAR=$($PY -c "import json;print(json.load(open('/workspace/codec_audit.json'))['character_psnr'][0])")
+BASE_CHAR=$($PY -c "import json;print(json.load(open('/workspace/codec_audit.json'))['motion_region_psnr'][0])")
 cp /workspace/codec_audit.json /workspace/audit_baseline.json
 log "baseline character PSNR = $BASE_CHAR"
 
@@ -52,16 +52,16 @@ train $PILOT ${OUT}_pilot || { log "ABORT pilot training failed - see $LOG"; exi
 PC=$(last_ckpt ${OUT}_pilot)/checkpoint.pth
 [ -s "$PC" ] || { log "ABORT no pilot checkpoint"; exit 1; }
 $PY /workspace/codec_audit.py --ckpt $PC --clips 40 2>&1 | grep -E "PSNR|LPIPS|gap" | tee -a $LOG
-PILOT_CHAR=$($PY -c "import json;print(json.load(open('/workspace/codec_audit.json'))['character_psnr'][0])")
+PILOT_CHAR=$($PY -c "import json;print(json.load(open('/workspace/codec_audit.json'))['motion_region_psnr'][0])")
 cp /workspace/codec_audit.json /workspace/audit_pilot.json
 GAIN=$($PY -c "print(f'{$PILOT_CHAR-$BASE_CHAR:+.2f}')")
 log "PILOT character PSNR $PILOT_CHAR vs baseline $BASE_CHAR -> $GAIN dB (gate ${GATE_DB})"
 
 if $PY -c "import sys; sys.exit(0 if ($PILOT_CHAR-$BASE_CHAR) >= $GATE_DB else 1)"; then
-  log "GATE PASS - the latent does carry the characters; running full $FULL steps"
+  log "GATE PASS - motion-region PSNR improved; running full $FULL steps"
 else
-  log "GATE FAIL - $GAIN dB in $PILOT steps. The encoder likely discarded the characters, so a"
-  log "           better decoder cannot recover them. STOPPING before spending the full run."
+  log "GATE FAIL - $GAIN dB in $PILOT steps. This pilot did not meet the gain threshold."
+  log "           It does not establish the cause. STOPPING before spending the full run."
   log "RESULT stopped_at_gate"; exit 0
 fi
 
@@ -77,7 +77,7 @@ LAT=${PIPESTATUS[0]}
 log "STAGE final audit"
 $PY /workspace/codec_audit.py --ckpt $FC --clips 40 2>&1 | grep -E "PSNR|LPIPS|gap" | tee -a $LOG
 cp /workspace/codec_audit.json /workspace/audit_final.json
-FIN_CHAR=$($PY -c "import json;print(json.load(open('/workspace/audit_final.json'))['character_psnr'][0])")
+FIN_CHAR=$($PY -c "import json;print(json.load(open('/workspace/audit_final.json'))['motion_region_psnr'][0])")
 FIN_BG=$($PY -c "import json;print(json.load(open('/workspace/audit_final.json'))['background_psnr'][0])")
 BASE_BG=$($PY -c "import json;print(json.load(open('/workspace/audit_baseline.json'))['background_psnr'][0])")
 log "RESULT character $BASE_CHAR -> $FIN_CHAR | background $BASE_BG -> $FIN_BG | latents_identical=$([ $LAT = 0 ] && echo yes || echo NO)"

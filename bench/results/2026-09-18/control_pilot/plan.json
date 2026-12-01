@@ -1,0 +1,1356 @@
+{
+  "train": [
+    {
+      "match": "g00012",
+      "start": 7635,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 8304,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 2175,
+      "kind": "movement"
+    },
+    {
+      "match": "g00013",
+      "start": 5355,
+      "kind": "movement"
+    },
+    {
+      "match": "g00014",
+      "start": 1620,
+      "kind": "movement"
+    },
+    {
+      "match": "g00009",
+      "start": 3018,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 9420,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 3399,
+      "kind": "movement"
+    },
+    {
+      "match": "g00019",
+      "start": 3696,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 2268,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 5571,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 1152,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 1599,
+      "kind": "movement"
+    },
+    {
+      "match": "g00001",
+      "start": 4041,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 6111,
+      "kind": "movement"
+    },
+    {
+      "match": "g00014",
+      "start": 5223,
+      "kind": "movement"
+    },
+    {
+      "match": "g00006",
+      "start": 3807,
+      "kind": "movement"
+    },
+    {
+      "match": "g00017",
+      "start": 4008,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 8448,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 2562,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 102,
+      "kind": "movement"
+    },
+    {
+      "match": "g00019",
+      "start": 1878,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 7470,
+      "kind": "movement"
+    },
+    {
+      "match": "g00017",
+      "start": 1320,
+      "kind": "movement"
+    },
+    {
+      "match": "g00005",
+      "start": 5400,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 6213,
+      "kind": "movement"
+    },
+    {
+      "match": "g00004",
+      "start": 3300,
+      "kind": "movement"
+    },
+    {
+      "match": "g00016",
+      "start": 4218,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 5760,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 4056,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 8937,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 4554,
+      "kind": "movement"
+    },
+    {
+      "match": "g00006",
+      "start": 4044,
+      "kind": "movement"
+    },
+    {
+      "match": "g00013",
+      "start": 2934,
+      "kind": "movement"
+    },
+    {
+      "match": "g00015",
+      "start": 6591,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 3780,
+      "kind": "movement"
+    },
+    {
+      "match": "g00009",
+      "start": 4917,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 8751,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 7791,
+      "kind": "movement"
+    },
+    {
+      "match": "g00006",
+      "start": 6315,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 972,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 435,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 7926,
+      "kind": "movement"
+    },
+    {
+      "match": "g00003",
+      "start": 5118,
+      "kind": "movement"
+    },
+    {
+      "match": "g00009",
+      "start": 5004,
+      "kind": "movement"
+    },
+    {
+      "match": "g00017",
+      "start": 5139,
+      "kind": "movement"
+    },
+    {
+      "match": "g00014",
+      "start": 4083,
+      "kind": "movement"
+    },
+    {
+      "match": "g00015",
+      "start": 2370,
+      "kind": "movement"
+    },
+    {
+      "match": "g00016",
+      "start": 9186,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 66,
+      "kind": "movement"
+    },
+    {
+      "match": "g00014",
+      "start": 7170,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 4566,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 3249,
+      "kind": "movement"
+    },
+    {
+      "match": "g00003",
+      "start": 5019,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 3996,
+      "kind": "movement"
+    },
+    {
+      "match": "g00003",
+      "start": 7584,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 342,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 12063,
+      "kind": "movement"
+    },
+    {
+      "match": "g00013",
+      "start": 5082,
+      "kind": "movement"
+    },
+    {
+      "match": "g00015",
+      "start": 5502,
+      "kind": "movement"
+    },
+    {
+      "match": "g00003",
+      "start": 8010,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 1803,
+      "kind": "movement"
+    },
+    {
+      "match": "g00017",
+      "start": 5625,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 378,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 3831,
+      "kind": "movement"
+    },
+    {
+      "match": "g00019",
+      "start": 165,
+      "kind": "movement"
+    },
+    {
+      "match": "g00019",
+      "start": 7080,
+      "kind": "movement"
+    },
+    {
+      "match": "g00006",
+      "start": 2913,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 7035,
+      "kind": "movement"
+    },
+    {
+      "match": "g00019",
+      "start": 3540,
+      "kind": "movement"
+    },
+    {
+      "match": "g00007",
+      "start": 621,
+      "kind": "movement"
+    },
+    {
+      "match": "g00009",
+      "start": 8994,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 8295,
+      "kind": "movement"
+    },
+    {
+      "match": "g00001",
+      "start": 3516,
+      "kind": "movement"
+    },
+    {
+      "match": "g00014",
+      "start": 2841,
+      "kind": "movement"
+    },
+    {
+      "match": "g00014",
+      "start": 6342,
+      "kind": "movement"
+    },
+    {
+      "match": "g00016",
+      "start": 6093,
+      "kind": "movement"
+    },
+    {
+      "match": "g00005",
+      "start": 4299,
+      "kind": "movement"
+    },
+    {
+      "match": "g00014",
+      "start": 7119,
+      "kind": "movement"
+    },
+    {
+      "match": "g00019",
+      "start": 7161,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 7227,
+      "kind": "movement"
+    },
+    {
+      "match": "g00019",
+      "start": 9006,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 3156,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 1680,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 3540,
+      "kind": "movement"
+    },
+    {
+      "match": "g00005",
+      "start": 2751,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 3402,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 5436,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 153,
+      "kind": "movement"
+    },
+    {
+      "match": "g00009",
+      "start": 1380,
+      "kind": "movement"
+    },
+    {
+      "match": "g00013",
+      "start": 2703,
+      "kind": "movement"
+    },
+    {
+      "match": "g00016",
+      "start": 1596,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 8121,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 8421,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 9858,
+      "kind": "movement"
+    },
+    {
+      "match": "g00007",
+      "start": 5511,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 468,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 6423,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 3315,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 9042,
+      "kind": "movement"
+    },
+    {
+      "match": "g00007",
+      "start": 5094,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 10227,
+      "kind": "movement"
+    },
+    {
+      "match": "g00015",
+      "start": 693,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 3714,
+      "kind": "movement"
+    },
+    {
+      "match": "g00004",
+      "start": 4839,
+      "kind": "movement"
+    },
+    {
+      "match": "g00018",
+      "start": 3717,
+      "kind": "movement"
+    },
+    {
+      "match": "g00004",
+      "start": 1911,
+      "kind": "movement"
+    },
+    {
+      "match": "g00007",
+      "start": 1059,
+      "kind": "movement"
+    },
+    {
+      "match": "g00001",
+      "start": 11538,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 7443,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 5265,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 636,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 2550,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 6684,
+      "kind": "movement"
+    },
+    {
+      "match": "g00013",
+      "start": 2778,
+      "kind": "movement"
+    },
+    {
+      "match": "g00013",
+      "start": 3543,
+      "kind": "movement"
+    },
+    {
+      "match": "g00009",
+      "start": 5160,
+      "kind": "movement"
+    },
+    {
+      "match": "g00004",
+      "start": 3444,
+      "kind": "movement"
+    },
+    {
+      "match": "g00016",
+      "start": 6195,
+      "kind": "movement"
+    },
+    {
+      "match": "g00016",
+      "start": 6462,
+      "kind": "movement"
+    },
+    {
+      "match": "g00013",
+      "start": 450,
+      "kind": "movement"
+    },
+    {
+      "match": "g00016",
+      "start": 780,
+      "kind": "movement"
+    },
+    {
+      "match": "g00000",
+      "start": 159,
+      "kind": "movement"
+    },
+    {
+      "match": "g00010",
+      "start": 3147,
+      "kind": "movement"
+    },
+    {
+      "match": "g00002",
+      "start": 2520,
+      "kind": "movement"
+    },
+    {
+      "match": "g00012",
+      "start": 9237,
+      "kind": "movement"
+    },
+    {
+      "match": "g00011",
+      "start": 6723,
+      "kind": "movement"
+    },
+    {
+      "match": "g00009",
+      "start": 8979,
+      "kind": "movement"
+    },
+    {
+      "match": "g00008",
+      "start": 4800,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 2160,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00009",
+      "start": 6240,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 3600,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 5760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00004",
+      "start": 1320,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00019",
+      "start": 7320,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 1320,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00006",
+      "start": 7200,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00014",
+      "start": 3360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00014",
+      "start": 2760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00005",
+      "start": 1200,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00014",
+      "start": 840,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00009",
+      "start": 720,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00009",
+      "start": 3480,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 720,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00019",
+      "start": 2400,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00003",
+      "start": 3960,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 0,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 2880,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 1800,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 8280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 6120,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00009",
+      "start": 3120,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00005",
+      "start": 5760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 960,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 1440,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00001",
+      "start": 4200,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 1080,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00003",
+      "start": 9720,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 2640,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 4320,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00019",
+      "start": 8280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00004",
+      "start": 3840,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 2400,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 5280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00006",
+      "start": 6120,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00012",
+      "start": 8160,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00006",
+      "start": 3720,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 4920,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 8400,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 7680,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 5280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 1680,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00015",
+      "start": 4560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00003",
+      "start": 6480,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 4200,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00012",
+      "start": 9240,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00002",
+      "start": 3600,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00001",
+      "start": 1800,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00005",
+      "start": 1320,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 2280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00005",
+      "start": 840,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00004",
+      "start": 0,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 6000,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 0,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 10440,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 5760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00019",
+      "start": 9240,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00006",
+      "start": 1560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 240,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 4080,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 8760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00017",
+      "start": 4080,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00014",
+      "start": 3240,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 3600,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 3240,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00019",
+      "start": 3600,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 5760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 3840,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 8880,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 5880,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00015",
+      "start": 2640,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 3360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00006",
+      "start": 8760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 4680,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 8160,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00013",
+      "start": 480,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 2160,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 5400,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 4560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00001",
+      "start": 11280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00017",
+      "start": 1920,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 480,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 4560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 10560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 9000,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00006",
+      "start": 5040,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 3720,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 1440,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00012",
+      "start": 2400,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00009",
+      "start": 4200,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00014",
+      "start": 8760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00018",
+      "start": 5880,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 9720,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 1320,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 2160,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00007",
+      "start": 4560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00015",
+      "start": 240,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 3600,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 6360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 9840,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 11040,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00005",
+      "start": 360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 6360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00001",
+      "start": 2040,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 7560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 5880,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00014",
+      "start": 5160,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00001",
+      "start": 10560,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00017",
+      "start": 360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00017",
+      "start": 2280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00016",
+      "start": 4080,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00010",
+      "start": 840,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00005",
+      "start": 3360,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 7080,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00008",
+      "start": 4680,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00019",
+      "start": 5040,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00017",
+      "start": 5280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00000",
+      "start": 5280,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00009",
+      "start": 960,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00005",
+      "start": 4800,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00014",
+      "start": 3600,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00001",
+      "start": 11760,
+      "kind": "ordinary"
+    },
+    {
+      "match": "g00011",
+      "start": 3120,
+      "kind": "ordinary"
+    }
+  ],
+  "test": [
+    {
+      "match": "g00006",
+      "start": 3114,
+      "player": 1,
+      "direction": -1,
+      "frames": 64
+    },
+    {
+      "match": "g00001",
+      "start": 9666,
+      "player": 1,
+      "direction": -1,
+      "frames": 64
+    },
+    {
+      "match": "g00006",
+      "start": 990,
+      "player": 1,
+      "direction": 1,
+      "frames": 64
+    },
+    {
+      "match": "g00003",
+      "start": 5712,
+      "player": 1,
+      "direction": 1,
+      "frames": 64
+    },
+    {
+      "match": "g00008",
+      "start": 5406,
+      "player": 2,
+      "direction": -1,
+      "frames": 64
+    },
+    {
+      "match": "g00009",
+      "start": 9177,
+      "player": 2,
+      "direction": -1,
+      "frames": 60
+    },
+    {
+      "match": "g00017",
+      "start": 8637,
+      "player": 2,
+      "direction": 1,
+      "frames": 64
+    },
+    {
+      "match": "g00000",
+      "start": 2820,
+      "player": 2,
+      "direction": 1,
+      "frames": 64
+    }
+  ],
+  "note": "Train/test match IDs belong to different split namespaces. Windows selected before candidate training. Cached frozen latents use MIRA loss unchanged.",
+  "source_overlap_check": "No shared source replay names among selected train/test matches",
+  "dataset_revision": "029d3578fd12f3d3babb91af1be02556946ac19e",
+  "baseline_revision": "6eb5772774036da450b8062e40993262982dbb2b",
+  "settings": {
+    "max_steps": 300,
+    "batch_size": 2,
+    "peak_lr": 1e-05,
+    "training_cap_seconds": 720,
+    "gpu_session_cap_minutes": 40,
+    "codec_frozen": true,
+    "train_mix": "one movement window + one ordinary window per step"
+  },
+  "preflight_correction": "One test window reaches the match end: read 60 frames instead of 64 and generate 22 instead of 24 frames. Same selected match/onset/context retained. Original failure was evaluation boundary handling, not evidence of a dataset index mismatch."
+}

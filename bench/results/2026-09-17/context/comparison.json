@@ -1,0 +1,309 @@
+{
+  "checkpoint": "/workspace/assets/bench/codec/checkpoint.pth",
+  "data_dir": "/workspace/assets/shards/test",
+  "torch_version": "2.8.0+cu128",
+  "gpu": "NVIDIA RTX A6000",
+  "note": "Codec-only check. Whole-frame PSNR is not character fidelity; latency excludes WM/network.",
+  "clips": [
+    {
+      "clip": {
+        "match_id": "g00004",
+        "perspective": 0,
+        "player_id": 0,
+        "clip_id": 17,
+        "chunk_idx": 8,
+        "frame_indices": [
+          120,
+          123,
+          126,
+          129,
+          132,
+          135,
+          138,
+          141,
+          144,
+          147,
+          150,
+          153,
+          156,
+          159,
+          162,
+          165,
+          168,
+          171,
+          174,
+          177,
+          180,
+          183,
+          186,
+          189,
+          192,
+          195,
+          198,
+          201,
+          204,
+          207,
+          210,
+          213,
+          216,
+          219,
+          222,
+          225,
+          228,
+          231,
+          234,
+          237
+        ]
+      },
+      "frame_positions": [
+        1,
+        13,
+        26,
+        39
+      ],
+      "full_codec_psnr": 25.26386070251465,
+      "histories": {
+        "1": {
+          "whole_frame_psnr": 24.814247131347656,
+          "mae_vs_full_codec": 0.0045952945947647095,
+          "decode_ms_per_latent": 23.876751551870257
+        },
+        "4": {
+          "whole_frame_psnr": 25.02853775024414,
+          "mae_vs_full_codec": 0.0015127072110772133,
+          "decode_ms_per_latent": 23.506733449175954
+        },
+        "8": {
+          "whole_frame_psnr": 25.1644229888916,
+          "mae_vs_full_codec": 0.0008859251975081861,
+          "decode_ms_per_latent": 37.255223153624684
+        }
+      }
+    },
+    {
+      "clip": {
+        "match_id": "g00012",
+        "perspective": 0,
+        "player_id": 0,
+        "clip_id": 63,
+        "chunk_idx": 31,
+        "frame_indices": [
+          120,
+          123,
+          126,
+          129,
+          132,
+          135,
+          138,
+          141,
+          144,
+          147,
+          150,
+          153,
+          156,
+          159,
+          162,
+          165,
+          168,
+          171,
+          174,
+          177,
+          180,
+          183,
+          186,
+          189,
+          192,
+          195,
+          198,
+          201,
+          204,
+          207,
+          210,
+          213,
+          216,
+          219,
+          222,
+          225,
+          228,
+          231,
+          234,
+          237
+        ]
+      },
+      "frame_positions": [
+        1,
+        13,
+        26,
+        39
+      ],
+      "full_codec_psnr": 27.674640655517578,
+      "histories": {
+        "1": {
+          "whole_frame_psnr": 27.24220085144043,
+          "mae_vs_full_codec": 0.0035347549710422754,
+          "decode_ms_per_latent": 21.962383505888283
+        },
+        "4": {
+          "whole_frame_psnr": 27.552135467529297,
+          "mae_vs_full_codec": 0.0007643104181624949,
+          "decode_ms_per_latent": 23.04116265149787
+        },
+        "8": {
+          "whole_frame_psnr": 27.671207427978516,
+          "mae_vs_full_codec": 0.0003639799833763391,
+          "decode_ms_per_latent": 37.18184675090015
+        }
+      }
+    },
+    {
+      "clip": {
+        "match_id": "g00002",
+        "perspective": 0,
+        "player_id": 0,
+        "clip_id": 12,
+        "chunk_idx": 6,
+        "frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63,
+          66,
+          69,
+          72,
+          75,
+          78,
+          81,
+          84,
+          87,
+          90,
+          93,
+          96,
+          99,
+          102,
+          105,
+          108,
+          111,
+          114,
+          117
+        ]
+      },
+      "frame_positions": [
+        1,
+        13,
+        26,
+        39
+      ],
+      "full_codec_psnr": 24.364662170410156,
+      "histories": {
+        "1": {
+          "whole_frame_psnr": 23.934782028198242,
+          "mae_vs_full_codec": 0.00486608175560832,
+          "decode_ms_per_latent": 21.492250601295382
+        },
+        "4": {
+          "whole_frame_psnr": 24.168359756469727,
+          "mae_vs_full_codec": 0.00153267290443182,
+          "decode_ms_per_latent": 23.0160566046834
+        },
+        "8": {
+          "whole_frame_psnr": 24.309978485107422,
+          "mae_vs_full_codec": 0.0008259663009084761,
+          "decode_ms_per_latent": 37.217842356767505
+        }
+      }
+    },
+    {
+      "clip": {
+        "match_id": "g00005",
+        "perspective": 0,
+        "player_id": 0,
+        "clip_id": 10,
+        "chunk_idx": 5,
+        "frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          36,
+          39,
+          42,
+          45,
+          48,
+          51,
+          54,
+          57,
+          60,
+          63,
+          66,
+          69,
+          72,
+          75,
+          78,
+          81,
+          84,
+          87,
+          90,
+          93,
+          96,
+          99,
+          102,
+          105,
+          108,
+          111,
+          114,
+          117
+        ]
+      },
+      "frame_positions": [
+        1,
+        13,
+        26,
+        39
+      ],
+      "full_codec_psnr": 23.956737518310547,
+      "histories": {
+        "1": {
+          "whole_frame_psnr": 23.71835708618164,
+          "mae_vs_full_codec": 0.004608981776982546,
+          "decode_ms_per_latent": 21.54328915057704
+        },
+        "4": {
+          "whole_frame_psnr": 23.9060001373291,
+          "mae_vs_full_codec": 0.0011020280653610826,
+          "decode_ms_per_latent": 23.03146414924413
+        },
+        "8": {
+          "whole_frame_psnr": 23.949832916259766,
+          "mae_vs_full_codec": 0.0005575582035817206,
+          "decode_ms_per_latent": 36.7683342541568
+        }
+      }
+    }
+  ]
+}

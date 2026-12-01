@@ -1,19 +1,16 @@
 <!doctype html><meta charset=utf-8><title>Melee dream</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
- body{background:#111;color:#ccc;font:13px/1.5 ui-monospace,Menlo,monospace;margin:0;padding:16px}
- canvas{image-rendering:pixelated;width:768px;height:576px;background:#000;display:block}
- #s{margin:8px 0;white-space:pre}
- kbd{background:#222;border:1px solid #444;border-radius:3px;padding:1px 5px}
- table{border-collapse:collapse}td{padding:2px 10px 2px 0}
+*{box-sizing:border-box}body{background:#151719;color:#e5e7e9;font:14px/1.5 system-ui,sans-serif;margin:0;padding:24px}
+main{max-width:900px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}h1{font-size:22px;font-weight:500;margin:0}a{color:#a9afb5;text-decoration:none}header span{color:#a9afb5;font-size:12px;margin-right:18px}
+.stage{position:relative;background:#080909;border:1px solid #303437;border-radius:8px;overflow:hidden;width:min(100%,calc((100vh - 260px)*4/3));margin:0 auto}canvas{width:100%;aspect-ratio:4/3;display:block;image-rendering:pixelated;outline:none}#offline{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:#999;gap:6px}#offline strong{font-size:20px;font-weight:500;color:#ddd}#offline[hidden]{display:none}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:center;margin:16px 0}.controls b{display:block;font-size:12px;color:#9ba3a9;font-weight:500;margin-bottom:6px}kbd{background:#25292c;border:1px solid #42474b;border-radius:4px;padding:2px 5px;font:12px system-ui}.keys{display:none}
+button{background:#25292c;color:#ddd;border:1px solid #42474b;border-radius:6px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.4;cursor:default}details{color:#899198;font-size:12px}summary{cursor:pointer}#s{white-space:pre-wrap;font:12px/1.5 monospace}table{margin-top:10px}td{padding-right:14px}@media(max-width:600px){body{padding:12px}.controls{gap:8px;grid-template-columns:1fr 1fr}.stage{width:100%}}
 </style>
-<canvas id=c width=384 height=288 tabindex=0></canvas>
-<div id=s>connecting…</div>
-<button onclick="ws.send(JSON.stringify({reset:1}))">reset dream</button>
-<table>
-<tr><td><kbd>← ↑ ↓ →</kbd></td><td>P1 stick</td><td><kbd>I J K L</kbd></td><td>P1 C-stick</td></tr>
-<tr><td><kbd>Z</kbd> A &nbsp; <kbd>X</kbd> B &nbsp; <kbd>C</kbd> jump</td><td></td><td><kbd>V</kbd> Z &nbsp; <kbd>Q</kbd> L &nbsp; <kbd>E</kbd> R &nbsp; <kbd>Space</kbd> trigger</td><td></td></tr>
-<tr><td><kbd>W A S D</kbd></td><td>P2 stick</td><td><kbd>1</kbd> A &nbsp; <kbd>2</kbd> B &nbsp; <kbd>3</kbd> jump</td><td>P2</td></tr>
-</table>
+<main><header><h1>Melee / world model</h1><div><span id="connection">Connecting</span><a href="matched/long/review.html?present=1">Compare</a></div></header>
+<div class="stage"><canvas id=c width=384 height=288 tabindex=0 aria-label="Generated Melee gameplay"></canvas><div id="offline"><strong>Connecting to the model</strong><span>Waiting for GPU server</span></div></div>
+<div class="controls"><div><b>PLAYER 1</b><kbd>← ↑ ↓ →</kbd> move &nbsp; <kbd>Z</kbd> attack &nbsp; <kbd>C</kbd> jump<span class="keys" id="p1-keys">—</span></div><div><b>PLAYER 2</b><kbd>W A S D</kbd> move &nbsp; <kbd>1</kbd> attack &nbsp; <kbd>3</kbd> jump<span class="keys" id="p2-keys">—</span></div><div><button id="toggle" disabled>Start</button> <button id="reset" disabled>Reset</button></div></div>
+<details><summary>More controls & diagnostics</summary><p>Both players share this keyboard. Generated behavior is approximate.</p><table><tr><td>P1 special: X</td><td>P1 C-stick: I J K L</td></tr><tr><td>P1 grab: V · shields: Q E</td><td>P1 trigger: Space</td></tr><tr><td>P2 special: 2</td></tr></table><div id=s>connecting…</div></details></main>
 <script>
 const MAP={
  ArrowLeft:'P1_joy_x_neg',ArrowRight:'P1_joy_x_pos',ArrowDown:'P1_joy_y_neg',ArrowUp:'P1_joy_y_pos',
@@ -21,39 +18,43 @@ const MAP={
  KeyJ:'P1_c_x_neg',KeyL:'P1_c_x_pos',KeyK:'P1_c_y_neg',KeyI:'P1_c_y_pos',
  KeyA:'P2_joy_x_neg',KeyD:'P2_joy_x_pos',KeyS:'P2_joy_y_neg',KeyW:'P2_joy_y_pos',
  Digit1:'P2_A',Digit2:'P2_B',Digit3:'P2_X'};
+const pending=new Set();
 const down=new Set(), cv=document.getElementById('c'), ctx=cv.getContext('2d'), s=document.getElementById('s');
-addEventListener('keydown',e=>{if(MAP[e.code]){down.add(MAP[e.code]);e.preventDefault()}});
-addEventListener('keyup',  e=>{if(MAP[e.code]){down.delete(MAP[e.code]);e.preventDefault()}});
+let lastKeyEvent='none', lastApplied='none';
+function updateKeys(){for(const p of ['P1','P2'])document.getElementById(p.toLowerCase()+'-keys').textContent=[...down].filter(k=>k.startsWith(p+'_')).map(k=>k.slice(3)).join(' · ')||'—'}
+addEventListener('keydown',e=>{lastKeyEvent=`${e.code||'(no code)'} / ${e.key}`;if(MAP[e.code]){down.add(MAP[e.code]);pending.add(MAP[e.code]);updateKeys();e.preventDefault()}});
+addEventListener('keyup',  e=>{if(MAP[e.code]){down.delete(MAP[e.code]);updateKeys();e.preventDefault()}});
+addEventListener('blur',()=>{down.clear();pending.clear();updateKeys()});
 cv.focus();
 
 // Default is the SSH tunnel; override with ?ws=wss://host:port to point at a remote pod.
 const WS_URL=new URLSearchParams(location.search).get('ws')||'ws://localhost:8765';
 const ws=new WebSocket(WS_URL); ws.binaryType='arraybuffer';
-// The link is ~150 ms round trip and one latent takes ~70 ms to compute. Waiting for each reply
-// before sending the next input caps throughput at 1/RTT (~2.5 steps/s). Instead: send on a fixed
-// 100 ms clock (10 steps/s = 20 video fps = exactly real time) with several requests in flight, so
-// throughput is set by the GPU, not the link. The RTT becomes constant input lag, not lost frames.
-// In-flight only needs to cover the link: ceil(RTT/PERIOD) = ceil(146/100) = 2. More than that
-// is pure added lag. Likewise the display buffer: every queued frame is 50 ms you feel on every
-// press, so hold 2 and drop the rest rather than smoothing at the cost of responsiveness.
-// Sustaining R steps/s over a round trip T needs R*T requests in flight: 10/s * ~0.22 s = 2.2,
-// so 2 was below the line and throttled us to ~3.5 steps/s. 4 leaves headroom for jitter.
-// The pump ticks fast (25 ms) and rate-limits by timestamp instead: a 100 ms tick quantised every
-// send to the next tick edge, which cost more throughput than the in-flight cap did.
-const TICK=25, MIN_GAP=95, MAX_INFLIGHT=4, MAX_BUF=4;
+// Generate at the model's native 20 video fps. Two in-flight requests bound
+// queued input delay. Two-frame packets need one extra display slot so an early
+// packet does not evict the preceding frame. At most 3 frames are retained.
+const TICK=25, MIN_GAP=95, MAX_INFLIGHT=2, MAX_BUF=3;
+let running=false, networkRoundTrip=0, visibleDelay=0;
+let frameWindowStart=performance.now(), renderedWindow=0, displayedFps=0, droppedFrames=0;
 let lastSend=0;
 let inflight=0, frames=[], stat={}, sent=0, recvd=0, lastRx=0, rttEMA=0;
 
-ws.onopen=()=>{ s.textContent='connected'; setInterval(pump,TICK); setInterval(render,50); };
-ws.onclose=()=>{ s.textContent='disconnected'; };
+const resetButton=document.getElementById('reset'), toggleButton=document.getElementById('toggle');
+function discardFrames(){for(const f of frames)f.bitmap.close();frames=[]}
+function setRunning(value){running=value;toggleButton.textContent=value?'Pause':'Start';if(!value){down.clear();pending.clear();updateKeys()}}
+toggleButton.onclick=()=>setRunning(!running);
+resetButton.onclick=()=>{down.clear();pending.clear();updateKeys();discardFrames();ws.send(JSON.stringify({reset:1}));setRunning(true)};
+ws.onopen=()=>{ resetButton.disabled=false; toggleButton.disabled=false; s.textContent='connected'; document.getElementById('offline').innerHTML='<strong>Ready to play</strong><span>Press Start</span>'; document.getElementById('connection').textContent='Connected'; setInterval(pump,TICK); setInterval(render,50); };
+ws.onclose=ev=>{ resetButton.disabled=true; toggleButton.disabled=true; setRunning(false); discardFrames(); down.clear(); s.textContent='disconnected — reload to reconnect'; document.getElementById('connection').textContent='Offline'; const o=document.getElementById('offline');o.hidden=false;o.replaceChildren();const title=document.createElement('strong'),note=document.createElement('span');title.textContent='Demo disconnected';note.textContent=ev.reason||'Reload to reconnect to the model.';o.append(title,note); };
 
 function pump(){
-  if(ws.readyState!==1) return;
+  if(ws.readyState!==1 || !running) return;
   if(inflight>=MAX_INFLIGHT) return;          // flow control: never outrun the GPU
   const now=performance.now();
   if(now-lastSend < MIN_GAP) return;          // ~10 steps/s = 20 video fps = real time
   lastSend=now;
-  ws.send(JSON.stringify({keys:[...down],t:now}));
+  ws.send(JSON.stringify({keys:[...new Set([...down,...pending])],t:now}));
+  pending.clear();
   inflight++; sent++;
 }
 
@@ -65,26 +66,35 @@ ws.onmessage=ev=>{
   const dv=new DataView(ev.data);
   const hl=dv.getUint32(0);
   stat=JSON.parse(new TextDecoder().decode(new Uint8Array(ev.data,4,hl)));
+  if(stat.applied_keys?.length)lastApplied=stat.applied_keys.join(' ');
   const al=dv.getUint32(4+hl), o=8+hl;
   const now=performance.now();
+  if(Number.isFinite(stat.input_t))networkRoundTrip=now-stat.input_t;
+  const responseMeta=stat;
   if(lastRx) rttEMA = rttEMA ? rttEMA*0.9+(now-lastRx)*0.1 : (now-lastRx);
   lastRx=now;
   const parts=[[o,al],[o+al,ev.data.byteLength-o-al]];
   decodeChain=decodeChain.then(async()=>{
     for(const [st,len] of parts)
-      frames.push(await createImageBitmap(new Blob([new Uint8Array(ev.data,st,len)])));
+      frames.push({bitmap:await createImageBitmap(new Blob([new Uint8Array(ev.data,st,len)])),meta:responseMeta});
     // Stay near the live edge. Dropped bitmaps hold GPU memory until closed, so close them.
-    if(frames.length>MAX_BUF) for(const f of frames.splice(0,frames.length-MAX_BUF)) f.close();
+    if(frames.length>MAX_BUF){const removed=frames.splice(0,frames.length-MAX_BUF);droppedFrames+=removed.length;for(const f of removed)f.bitmap.close();}
   });
 };
 
 // Play the buffer out at a steady 20 fps; hold the last frame if it briefly runs dry.
 function render(){
+  if(ws.readyState!==WebSocket.OPEN) return;
   const f=frames.shift();
-  if(f){ ctx.drawImage(f,0,0); f.close(); }
-  s.textContent=`dream ${stat.dream_s||0}s   step ${stat.step||0}   compute ${stat.ms||0} ms   `
-    +`buffer ${frames.length}   in-flight ${inflight}   ${(rttEMA?1000/rttEMA*2:0).toFixed(1)} fps\n`
-    +`HOLD keys - the model conditions on ~2 s of action history, so a tap is 1/20th of the signal\n`
-    +`sending: ${[...down].join(' ')||'(nothing)'}`;
+  if(f){ renderedWindow++; ctx.drawImage(f.bitmap,0,0); f.bitmap.close(); if(Number.isFinite(f.meta.input_t))visibleDelay=performance.now()-f.meta.input_t; document.getElementById('offline').hidden=true; }
+  const displayNow=performance.now();if(displayNow-frameWindowStart>=1000){displayedFps=1000*renderedWindow/(displayNow-frameWindowStart);renderedWindow=0;frameWindowStart=displayNow;}
+  s.textContent=`dream ${stat.dream_s||0}s   step ${stat.step||0}   server ${stat.ms||0} ms   `
+    +`buffer ${frames.length}   in-flight ${inflight}   ${(rttEMA?1000/rttEMA*2:0).toFixed(1)} received fps · ${displayedFps.toFixed(1)} displayed fps · ${droppedFrames} dropped frames\n`
+    +`Hold keys to send continuous input; generated behavior is approximate.\n`
+    +`sending: ${[...down].join(' ')||'(nothing)'}\n`
+    +`server received: ${(stat.applied_keys||[]).join(' ')||'(nothing)'}\n`
+    +`last keyboard event: ${lastKeyEvent} · last non-neutral server input: ${lastApplied}\n`
+    +`request → reply: ${networkRoundTrip.toFixed(0)} ms · request → displayed frame: ${visibleDelay.toFixed(0)} ms`;
+  document.getElementById('connection').textContent=running?'Live':'Paused';
 }
 </script>

@@ -1,0 +1,21 @@
+{
+  "before": {
+    "generated_seconds": 45.7,
+    "received_frames": 914,
+    "dropped_frames": 29,
+    "received_fps_snapshot": 13.9,
+    "displayed_fps_snapshot": 14.0,
+    "request_reply_ms_snapshot": 245,
+    "request_display_ms_snapshot": 249
+  },
+  "after": {
+    "generated_seconds": 36.3,
+    "received_frames": 726,
+    "dropped_frames": 3,
+    "received_fps_snapshot": 19.9,
+    "displayed_fps_snapshot": 20.0,
+    "request_reply_ms_snapshot": 188,
+    "request_display_ms_snapshot": 201
+  },
+  "caveat": "Sequential live samples; network conditions differed. Not a controlled latency benchmark. Regression harness independently reproduces the early-packet frame drop."
+}

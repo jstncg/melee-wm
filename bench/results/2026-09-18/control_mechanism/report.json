@@ -1,0 +1,342 @@
+{
+  "cases": [
+    {
+      "case": 0,
+      "match": "g00006",
+      "start": 3114,
+      "player": 1,
+      "direction": -1,
+      "frames": 64,
+      "2_recorded": {
+        "target_latent_mse": 0.4595441222190857,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 195.7905160379596
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.4595441222190857,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.14542399765924
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.46198707818984985,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 94.41075701033697
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.44442498683929443,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 98.2364869560115
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.510297954082489,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 243.80528996698558
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.516888439655304,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 243.50337201030925
+      },
+      "action_change_rms": 0.04746673256158829,
+      "noise_change_rms": 0.19659827649593353
+    },
+    {
+      "case": 1,
+      "match": "g00001",
+      "start": 9666,
+      "player": 1,
+      "direction": -1,
+      "frames": 64,
+      "2_recorded": {
+        "target_latent_mse": 0.1361696422100067,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.5038920356892
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.1361696422100067,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.17885399609804
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.14178726077079773,
+        "changed_action_bits": 4,
+        "first_step_with_context_ms": 91.49748197523877
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.1557527482509613,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.61091200076044
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.18718115985393524,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 224.19041499961168
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.19210338592529297,
+        "changed_action_bits": 4,
+        "first_step_with_context_ms": 234.76051801117137
+      },
+      "action_change_rms": 0.023294709622859955,
+      "noise_change_rms": 0.1883639693260193
+    },
+    {
+      "case": 2,
+      "match": "g00006",
+      "start": 990,
+      "player": 1,
+      "direction": 1,
+      "frames": 64,
+      "2_recorded": {
+        "target_latent_mse": 0.08953209221363068,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.43297304399312
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.08953209221363068,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.62122098496184
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.0814540758728981,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 91.57601103652269
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.08005756139755249,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.52949199778959
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.13854189217090607,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 226.98961000423878
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.13155615329742432,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 224.6330319903791
+      },
+      "action_change_rms": 0.05372503399848938,
+      "noise_change_rms": 0.15396930277347565
+    },
+    {
+      "case": 3,
+      "match": "g00003",
+      "start": 5712,
+      "player": 1,
+      "direction": 1,
+      "frames": 64,
+      "2_recorded": {
+        "target_latent_mse": 0.15856073796749115,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 92.16506802476943
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.15856073796749115,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.97988000232726
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.16547854244709015,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 94.30972702102736
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.16475069522857666,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.53578203404322
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.22634609043598175,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 226.4260230003856
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.23901207745075226,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 243.28673299169168
+      },
+      "action_change_rms": 0.03149330988526344,
+      "noise_change_rms": 0.21490827202796936
+    },
+    {
+      "case": 4,
+      "match": "g00008",
+      "start": 5406,
+      "player": 2,
+      "direction": -1,
+      "frames": 64,
+      "2_recorded": {
+        "target_latent_mse": 0.15522652864456177,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 97.3813509917818
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.15522652864456177,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 97.10497199557722
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.1648625135421753,
+        "changed_action_bits": 4,
+        "first_step_with_context_ms": 95.02656303811818
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.15693959593772888,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 94.69990502111614
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.21038156747817993,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 237.74895298993215
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.21990561485290527,
+        "changed_action_bits": 4,
+        "first_step_with_context_ms": 239.74060197360814
+      },
+      "action_change_rms": 0.045542389154434204,
+      "noise_change_rms": 0.20665451884269714
+    },
+    {
+      "case": 5,
+      "match": "g00009",
+      "start": 9177,
+      "player": 2,
+      "direction": -1,
+      "frames": 60,
+      "2_recorded": {
+        "target_latent_mse": 0.0942191481590271,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 89.3809639965184
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.0942191481590271,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.7328109499067
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.09483929723501205,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 89.60232196841389
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.09808870404958725,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 89.3541339901276
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.127757266163826,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 221.66261897655204
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.12862108647823334,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 238.01162198651582
+      },
+      "action_change_rms": 0.1377509981393814,
+      "noise_change_rms": 0.15969517827033997
+    },
+    {
+      "case": 6,
+      "match": "g00017",
+      "start": 8637,
+      "player": 2,
+      "direction": 1,
+      "frames": 64,
+      "2_recorded": {
+        "target_latent_mse": 0.1755344569683075,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 89.74747097818181
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.1755344569683075,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 95.68956005387008
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.19162379205226898,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 91.24491398688406
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.22127747535705566,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.80337999714538
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.2005155086517334,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 226.92647099029273
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.21484526991844177,
+        "changed_action_bits": 3,
+        "first_step_with_context_ms": 223.2626690529287
+      },
+      "action_change_rms": 0.07205387949943542,
+      "noise_change_rms": 0.23554657399654388
+    },
+    {
+      "case": 7,
+      "match": "g00000",
+      "start": 2820,
+      "player": 2,
+      "direction": 1,
+      "frames": 64,
+      "2_recorded": {
+        "target_latent_mse": 0.1107008084654808,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 91.20732400333509
+      },
+      "2_repeat": {
+        "target_latent_mse": 0.1107008084654808,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 90.47664800891653
+      },
+      "2_opposite": {
+        "target_latent_mse": 0.11441058665513992,
+        "changed_action_bits": 2,
+        "first_step_with_context_ms": 91.05898399138823
+      },
+      "2_different_noise": {
+        "target_latent_mse": 0.12163152545690536,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 90.41908796643838
+      },
+      "8_recorded": {
+        "target_latent_mse": 0.15512046217918396,
+        "changed_action_bits": 0,
+        "first_step_with_context_ms": 223.05565100396052
+      },
+      "8_opposite": {
+        "target_latent_mse": 0.16376812756061554,
+        "changed_action_bits": 2,
+        "first_step_with_context_ms": 225.92056600842625
+      },
+      "action_change_rms": 0.0933798998594284,
+      "noise_change_rms": 0.19378143548965454
+    }
+  ],
+  "decode_timings": {
+    "1": {
+      "median_ms": 20.620164985302836,
+      "p95_ms": 21.933152980636805,
+      "mae_vs_source": 0.03177248314023018
+    },
+    "2": {
+      "median_ms": 20.355311513412744,
+      "p95_ms": 21.55412605497986,
+      "mae_vs_source": 0.031386129558086395
+    },
+    "4": {
+      "median_ms": 25.151540990918875,
+      "p95_ms": 25.524113967549056,
+      "mae_vs_source": 0.03183123096823692
+    }
+  },
+  "note": "Teacher-forced real history, one predicted latent (0.1s). Opposite inputs alter only target player horizontal axis for the predicted latent; no counterfactual emulator truth. Timings exclude network. No training."
+}

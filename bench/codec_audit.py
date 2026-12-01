@@ -1,12 +1,8 @@
-"""Codec audit: is the Base decoder saturated, or is the codec still undertrained?
+"""Codec reconstruction audit on held-out clips.
 
-Three measurements on held-out clips, encoder+decoder only (no world model):
-  1. Whole-frame PSNR / LPIPS  -> compare to MIRA Table 7 Base row (PSNR 27.6, LPIPS 0.082)
-  2. Character-region PSNR     -> the number nobody measured; characters are found by motion
-                                  (the stage is static, the fighters are not), so no camera
-                                  transform or coordinate mapping is needed
-  3. PSNR vs character size    -> tests whether small characters specifically break down,
-                                  which is what a /32 capacity limit would look like
+Whole-frame, motion-region and remaining-region PSNR plus optional LPIPS.
+Motion includes camera/effects and misses stationary fighters. A fixed percentile
+mask is not character segmentation or a measurement of character size.
 """
 import sys, json, argparse, torch, numpy as np
 sys.path.insert(0, "/workspace/pyextra")
@@ -34,13 +30,15 @@ try:
 except Exception as e:
     LP = None; print("lpips unavailable:", e, flush=True)
 
-def to01(v): return ((v + 1) / 2 if float(v.min()) < -0.05 else v).clamp(0, 1)
+def to01(v): return ((v + 1) / 2).clamp(0, 1)  # codec outputs are signed
 def psnr(x, y, mask=None):
     se = (x - y) ** 2
+    if mask is not None and not bool(mask.any()):
+        return float("nan")
     mse = (se * mask).sum() / mask.sum().clamp(min=1) if mask is not None else se.mean()
     return float(10 * torch.log10(1.0 / mse.clamp(min=1e-10)))
 
-whole, char, bg, lp, buckets = [], [], [], [], []
+whole, char, bg, lp = [], [], [], []
 n = 0
 for batch, _ in loader:
     if n >= a.clips: break
@@ -50,45 +48,35 @@ for batch, _ in loader:
     x, y = to01(o.input_video.float()), to01(o.output_video.float())
     while x.dim() > 4: x, y = x[0], y[0]              # -> (T,C,H,W)
 
-    # Characters = what moves. Stage/HUD are static, so a frame difference isolates the fighters
-    # without needing Melee's per-frame camera transform.
+    # High-motion regions are only a proxy for moving content.
     d = (x[1:] - x[:-1]).abs().mean(1, keepdim=True)   # (T-1,1,H,W)
     d = F.avg_pool2d(d, 9, stride=1, padding=4)        # blur so the mask covers the whole body
     xs, ys = x[1:], y[1:]
     thr = torch.quantile(d.flatten(1), 0.97, dim=1).view(-1, 1, 1, 1)
     mask = (d > thr).float()
-    area = float(mask.mean())                          # proxy for on-screen character size
 
     whole.append(psnr(xs, ys))
     char.append(psnr(xs, ys, mask.expand_as(xs)))
     bg.append(psnr(xs, ys, (1 - mask).expand_as(xs)))
-    buckets.append((area, char[-1]))
     if LP is not None:
         with torch.no_grad():
             lp.append(float(LP(xs * 2 - 1, ys * 2 - 1).mean()))
     n += 1
     if n % 10 == 0: print(f"  {n}/{a.clips} clips", flush=True)
 
-f = lambda v: (float(np.mean(v)), float(np.std(v)))
-res = {"clips": n, "whole_frame_psnr": f(whole), "character_psnr": f(char), "background_psnr": f(bg),
+f = lambda v: (float(np.nanmean(v)), float(np.nanstd(v)))
+res = {"clips": n, "whole_frame_psnr": f(whole), "motion_region_psnr": f(char), "background_psnr": f(bg),
        "lpips": f(lp) if lp else None,
        "MIRA_Table7_Base": {"psnr": 27.6, "lpips": 0.082},
        "MIRA_Table7_Large": {"psnr": 29.3, "lpips": 0.055}}
 print("\n=================== CODEC AUDIT ===================")
 print(f"  whole-frame PSNR   {res['whole_frame_psnr'][0]:6.2f} dB  (MIRA Base 27.6 / Large 29.3)")
-print(f"  CHARACTER PSNR     {res['character_psnr'][0]:6.2f} dB   <- the number never measured")
+print(f"  MOTION PSNR     {res['motion_region_psnr'][0]:6.2f} dB")
 print(f"  background PSNR    {res['background_psnr'][0]:6.2f} dB")
 if lp: print(f"  LPIPS              {res['lpips'][0]:6.4f}      (MIRA Base 0.082 / Large 0.055)")
-print(f"  gap character vs background: {res['background_psnr'][0]-res['character_psnr'][0]:.2f} dB")
+print(f"  gap motion vs remaining region: {res['background_psnr'][0]-res['motion_region_psnr'][0]:.2f} dB")
 
-# size dependence: if only SMALL characters break, that is a capacity limit, not undertraining
-buckets.sort()
-half = len(buckets) // 2
-sm = float(np.mean([c for _, c in buckets[:half]]))     # least on-screen motion = smallest chars
-lg = float(np.mean([c for _, c in buckets[half:]]))
-res["char_psnr_small_area"], res["char_psnr_large_area"] = sm, lg
-print(f"\n  character PSNR, smallest-motion half: {sm:.2f} dB")
-print(f"  character PSNR, largest-motion half : {lg:.2f} dB")
-print(f"  -> difference {lg-sm:+.2f} dB")
+res["mask_definition"] = "top 3% blurred frame differences, not character segmentation"
+res["comparison_note"] = "MIRA table uses a different dataset; absolute scores are not directly comparable"
 json.dump(res, open("/workspace/codec_audit.json", "w"), indent=2)
 print("\nwrote /workspace/codec_audit.json")

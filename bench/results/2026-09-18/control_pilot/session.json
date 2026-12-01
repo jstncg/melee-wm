@@ -1,0 +1,12 @@
+{
+  "pod": "75hwgi6nwlzq0g",
+  "gpu": "RTX A6000",
+  "status": "stopped",
+  "started_at_utc": "2026-09-19T00:06:53Z",
+  "stopped_at_utc": "2026-09-19T00:24:40Z",
+  "gpu_rate_usd_per_hour": 0.53,
+  "estimated_gpu_compute_usd": 0.157,
+  "cost_note": "Wall-time estimate, excludes storage and any billing adjustments",
+  "checkpoint_backup_sha256": "a13d141dbeeda6a8e078f8896379f1a04d67c544cb637f9d8aba9047b698e927",
+  "promoted": false
+}

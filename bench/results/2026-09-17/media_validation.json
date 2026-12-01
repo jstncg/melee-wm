@@ -1,0 +1,62 @@
+{
+  "jump_seed7/intervention.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 384,
+        "height": 576,
+        "r_frame_rate": "20/1",
+        "nb_frames": "120"
+      }
+    ],
+    "format": {
+      "duration": "6.000000"
+    }
+  },
+  "right_axis_seed7/intervention.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 384,
+        "height": 576,
+        "r_frame_rate": "20/1",
+        "nb_frames": "120"
+      }
+    ],
+    "format": {
+      "duration": "6.000000"
+    }
+  },
+  "live/session_022810.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 384,
+        "height": 288,
+        "r_frame_rate": "20/1",
+        "nb_frames": "2170"
+      }
+    ],
+    "format": {
+      "duration": "108.500000"
+    }
+  },
+  "live/scripted_30s.mp4": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 384,
+        "height": 288,
+        "r_frame_rate": "20/1",
+        "nb_frames": "600"
+      }
+    ],
+    "format": {
+      "duration": "30.000000"
+    }
+  }
+}

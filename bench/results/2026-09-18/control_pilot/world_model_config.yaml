@@ -1,0 +1,203 @@
+actions:
+  target_fps: 20
+  valid_keys:
+  - P1_A
+  - P1_B
+  - P1_X
+  - P1_Y
+  - P1_Z
+  - P1_L
+  - P1_R
+  - P1_joy_x_neg
+  - P1_joy_x_pos
+  - P1_joy_y_neg
+  - P1_joy_y_pos
+  - P1_c_x_neg
+  - P1_c_x_pos
+  - P1_c_y_neg
+  - P1_c_y_pos
+  - P1_trigger
+  - P2_A
+  - P2_B
+  - P2_X
+  - P2_Y
+  - P2_Z
+  - P2_L
+  - P2_R
+  - P2_joy_x_neg
+  - P2_joy_x_pos
+  - P2_joy_y_neg
+  - P2_joy_y_pos
+  - P2_c_x_neg
+  - P2_c_x_pos
+  - P2_c_y_neg
+  - P2_c_y_pos
+  - P2_trigger
+wandb:
+  entity: null
+  project: mira-world-model
+  name: world_model-260904-0559
+  group: null
+  mode: disabled
+run:
+  seed: 28
+  steps: 100001
+  batch_size: 2
+  checkpoint_every: 5%
+  checkpoint_keep_recent: 2
+  checkpoint_keep_permanent_every: -1
+  log_every: 1%
+  output_dir: /workspace/wm_run
+  compile: false
+  continue_from: null
+  finetune_from: null
+dataloader:
+  num_workers: 0
+  shuffle_buffer_size: 100
+validation:
+  batch_size: null
+  val_first: false
+  val_n_samples: 64
+  val_every: 5%
+  downstream_val_every: 10%
+optim:
+  optimizer:
+    lr: 0.0001
+    betas:
+    - 0.9
+    - 0.99
+    weight_decay: 0.1
+  scheduler:
+    warmup_steps: 1000
+    constant_steps: 0
+    decay_steps: 99000
+    min_lr: 1.0e-06
+  model_ema_decay: 0.9999
+world_model_metrics:
+  _target_: mira.training.metrics.world_model_metrics.WorldModelMetricsConfig
+  _convert_: all
+  inference:
+    schedule_type: linear
+    noise_level: 0.0
+  num_samples: 2048
+  per_device_batch_size: 2
+  n_context_frames: 38
+  num_unrolled_frames: 20
+  drift_metric_frames: 20
+  fdd_slice_frames: 10
+  eval_temporal_downsampling: null
+  compile: false
+  dino_max_chunk_size: 128
+  num_viz_samples: 8
+model:
+  architecture:
+    config:
+      hidden_dim: 1024
+      n_head: 16
+      n_kv_head: 4
+      n_layers: 16
+      time_attention_every: 4
+      _target_: mira.world_model.config.LatentWorldModelConfig
+      actions:
+        target_fps: 20
+        valid_keys:
+        - P1_A
+        - P1_B
+        - P1_X
+        - P1_Y
+        - P1_Z
+        - P1_L
+        - P1_R
+        - P1_joy_x_neg
+        - P1_joy_x_pos
+        - P1_joy_y_neg
+        - P1_joy_y_pos
+        - P1_c_x_neg
+        - P1_c_x_pos
+        - P1_c_y_neg
+        - P1_c_y_pos
+        - P1_trigger
+        - P2_A
+        - P2_B
+        - P2_X
+        - P2_Y
+        - P2_Z
+        - P2_L
+        - P2_R
+        - P2_joy_x_neg
+        - P2_joy_x_pos
+        - P2_joy_y_neg
+        - P2_joy_y_pos
+        - P2_c_x_neg
+        - P2_c_x_pos
+        - P2_c_y_neg
+        - P2_c_y_pos
+        - P2_trigger
+      video:
+        _target_: mira.ml.image_config.ImageConfig
+        height: 288
+        width: 384
+        channels: 3
+        timesteps: 40
+        fps: 20
+      codec_checkpoint: /workspace/assets/bench/codec/checkpoint.pth
+      latent_mean_std: null
+      patch_size: 1
+      n_register_tokens: 0
+      attention_gating: true
+      n_context_frames: 39
+      dropout_action_prob: 0.1
+      learned_temporal_pool: true
+      causal: true
+      use_codec_posterior_mean: true
+      activation_checkpointing: false
+      ada_attn_ln: true
+      psd_loss_prob: 0.0
+      psd_weight: 0.0
+      use_clean_past: true
+    _target_: mira.world_model.latent_world_model.LatentWorldModel
+    _convert_: all
+dataset:
+  actions:
+    target_fps: 20
+    valid_keys:
+    - P1_A
+    - P1_B
+    - P1_X
+    - P1_Y
+    - P1_Z
+    - P1_L
+    - P1_R
+    - P1_joy_x_neg
+    - P1_joy_x_pos
+    - P1_joy_y_neg
+    - P1_joy_y_pos
+    - P1_c_x_neg
+    - P1_c_x_pos
+    - P1_c_y_neg
+    - P1_c_y_pos
+    - P1_trigger
+    - P2_A
+    - P2_B
+    - P2_X
+    - P2_Y
+    - P2_Z
+    - P2_L
+    - P2_R
+    - P2_joy_x_neg
+    - P2_joy_x_pos
+    - P2_joy_y_neg
+    - P2_joy_y_pos
+    - P2_c_x_neg
+    - P2_c_x_pos
+    - P2_c_y_neg
+    - P2_c_y_pos
+    - P2_trigger
+  train_index: /workspace/melee/shards/train
+  test_index: /workspace/assets/shards/test
+  n_players: 1
+  target_fps: 20
+  frame_size:
+  - 288
+  - 384
+  exclude_replays: false

@@ -1,8 +1,8 @@
 """Apply the decoder-only + motion-weighted-loss patch to MIRA, in place, idempotently.
 
-Why: the codec audit measured characters reconstructing 9.66 dB worse than the static stage
-(16.95 vs 26.61). The fighters are ~3% of pixels, so an unweighted mean reconstruction loss is
-dominated by the background and the codec correctly learned to ignore them.
+Historical hypothesis: motion regions reconstructed worse than other pixels. Motion masks
+are not character masks: they include camera motion and effects, and miss stationary fighters.
+The prior pilot did not establish that background weighting caused the blur.
 
 Two changes:
   loss.py         optional per-pixel motion weighting on BOTH the L1 anchor and LPIPS. Weighting
@@ -34,8 +34,8 @@ edit(loss_p,
 """    auto_weight: bool = False
     max_auto_weight: float = Field(default=1e4, gt=0)
 
-    # Per-pixel reweighting toward whatever moves. The static stage/HUD dominate an unweighted
-    # mean, so the codec spends its capacity there and renders the fighters as smudges. 0 disables.
+    # Optional per-pixel reweighting toward motion. This is not character segmentation.
+    # Whether this weighting improves fighter detail must be tested. 0 disables.
     motion_weight_strength: float = Field(default=0.0, ge=0)
     motion_weight_quantile: float = Field(default=0.95, gt=0, lt=1)
     motion_weight_blur: int = Field(default=9, ge=1)""",
@@ -58,9 +58,9 @@ edit(loss_p,
     def _motion_weight(target: Tensor, strength: float, q: float, blur: int) -> Tensor:
         \"\"\"Per-pixel weights, ~1 on static regions and ~1+strength on moving ones.
 
-        The characters are the only thing that moves, so a frame difference localises them without
-        labels or Melee's per-frame camera transform. Normalising by a per-clip quantile keeps the
-        map scale-free, so a quiet clip is not weighted differently from a busy one.
+        Frame differences also include camera movement and effects; stationary fighters may
+        receive little weight. Per-clip quantile normalization adjusts the map scale, but does
+        not make it a character mask or guarantee equivalent weighting across scenes.
         \"\"\"
         d = (target[:, 1:] - target[:, :-1]).abs().mean(2, keepdim=True)
         d = torch.cat([d[:, :1], d], dim=1)                       # (b,t,1,h,w); frame 0 reuses 1

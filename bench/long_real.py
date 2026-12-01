@@ -1,15 +1,7 @@
-"""30s rollout on a REAL continuous action stream (consecutive chunks of one match).
+"""Continuous rollout seeded from the same held-out match as its actions.
 
-Replaces the tiled-4s-loop confound in the first long-rollout test: an 8x repeated clip is an
-out-of-distribution action sequence, so degradation there was not attributable to the model.
-Chunks are 240 lines at 60 fps; the loader's 20 fps grid takes every 3rd line.
-
-KNOWN LIMITATION: the action stream is read from --match, but the context latents are seeded
-from whatever clip the shuffled loader yields, which is a different game. The actions are real
-and continuous, which is what this test set out to fix, but they are not the actions that
-produced the seeded frames. Pairing them needs the loader to select a match; until then the
-first window is conditioned on a mismatched history. The committed
-bench/stats_real30s_st4_n0.0.json was produced under this limitation.
+Use the training loader's OR-over-window action downsampling. Historical committed
+rollouts used a mismatched seed and every-third-action sampling; rerun before comparison.
 """
 import sys, os, io, json, time, tarfile, argparse, subprocess, torch
 sys.path.insert(0, "/workspace/pyextra"); sys.path.insert(0, "/workspace/mira/scripts")
@@ -19,53 +11,69 @@ from mira.inference.loading import load_world_model
 from mira.inference.rollout import _encode_window_actions
 from mira.data.batch import VideoActionBatch
 from mira.world_model.actions_config import ActionTensors
+from mira.data.actions import KeyVocab, tensorize_actions
+from mira.data.decode import decode_frames
 
 p = argparse.ArgumentParser()
+p.add_argument("--checkpoint", type=Path, default=Path("/workspace/wm_run/checkpoint-100000/checkpoint.pth"))
+p.add_argument("--data-dir", type=Path, default=Path("/workspace/melee/shards/test"))
 p.add_argument("--seconds", type=float, default=30.0)
 p.add_argument("--steps", type=int, default=4)
 p.add_argument("--noise", type=float, default=0.0)
-p.add_argument("--match", type=str, default="g00000")
+p.add_argument("--match", type=str, default=None, help="Defaults to first match in the selected index")
 p.add_argument("--out", type=str, default="/workspace/long")
 a = p.parse_args()
 
-CK = Path("/workspace/wm_run/checkpoint-100000/checkpoint.pth"); dev = torch.device("cuda")
-cfg = E.load_run_config(CK)
-model, _ = load_world_model(CK, device=dev); model = model.eval()
+CK = a.checkpoint; dev = torch.device("cuda")
+model, cfg = load_world_model(CK, device=dev); model = model.eval()
 td, atd = model.temporal_downsampling, model.action_temporal_downsampling
 nctx, W = model.n_context_latents, model.n_context_latents + 1
 N = int(round(a.seconds * 20 / td))
 need = N * atd + atd
 
-keys = list(model.config.actions.valid_keys); kidx = {k: i for i, k in enumerate(keys)}
-SH = "/workspace/melee/shards/train/shard-00000.tar"
-rows = []
+if N <= nctx:
+    p.error("--seconds must exceed the real seed duration")
+entries = json.loads((a.data_dir / "index.json").read_text())["entries"]
+entry = next((e for e in entries if a.match is None or e["match_id"] == a.match), None)
+if entry is None:
+    raise ValueError(f"Match {a.match!r} not present in {a.data_dir}")
+a.match = entry["match_id"]
+SH = a.data_dir / entry["shard"]
+keys = list(model.config.actions.valid_keys)
+vc = model.codec.config.encoder.video
+fps = vc.fps
+if fps != 20:
+    raise ValueError("This Melee rollout expects the trained 20 fps checkpoint")
+source_fps = round(entry["perspectives"][0]["frames"] / entry["perspectives"][0]["duration"])
+if source_fps % fps:
+    raise ValueError("Non-integer video downsampling")
+lines = []
 with tarfile.open(SH) as tf:
-    c = 0
-    while len(rows) < need:
+    for c in range(len(entry["chunk_frames"])):
         name = f"{a.match}_c{c:05d}.p0.jsonl"
-        try: f = tf.extractfile(name)
-        except KeyError: break
-        if f is None: break
-        lines = f.read().decode().splitlines()[::3]          # 60 fps -> 20 fps
-        for ln in lines:
-            v = [0]*len(keys)
-            for k in json.loads(ln)["keys"]:
-                if k in kidx: v[kidx[k]] = 1
-            rows.append(v)
-        c += 1
-print(f"real actions: {len(rows)} steps from {c} chunks of {a.match} ({len(rows)/20:.1f}s) need={need}", flush=True)
-print("NOTE: context latents are seeded from a shuffled loader clip, not from "
-      f"{a.match}; the action history does not match the seeded frames.", flush=True)
-assert len(rows) >= need, "not enough consecutive chunks"
-
-loader = E._build_loader(cfg, model, clip_len=80, batch_size=1, seed=7)
-batch, _ = next(iter(loader)); batch = batch.to(dev); model.codec.preprocess_batch(batch)
-
+        with tf.extractfile(name) as f:
+            lines.extend(f.read().splitlines())
+        if len(lines) * model.config.actions.target_fps // source_fps >= need:
+            break
+    with tf.extractfile(f"{a.match}_c00000.p0.mp4") as f:
+        video_bytes = f.read()
+rows = tensorize_actions(lines, KeyVocab(tuple(keys), on_unknown="error"),
+                         source_fps=source_fps, target_fps=model.config.actions.target_fps)
+if len(rows) < need:
+    raise ValueError(f"Not enough consecutive actions: {len(rows)} < {need}")
+seed_frames = max(vc.timesteps, nctx * td)
+indices = list(range(0, seed_frames * (source_fps // fps), source_fps // fps))
+if indices[-1] >= entry["chunk_frames"][0]:
+    raise ValueError("Seed does not fit in the first chunk")
+video = decode_frames(video_bytes, indices, frame_size=(vc.height, vc.width))[None].to(dev)
 acts = ActionTensors(config=model.config.actions, batch_size=1)
-acts.key_presses = torch.tensor(rows[:need], dtype=torch.int32, device=dev)[None]
+acts.key_presses = rows[:need][None].to(dev)
 acts.mouse_movements = torch.zeros((1, need, 2), dtype=torch.float32, device=dev)
-acts.game_mouse_sensitivity = batch.actions.game_mouse_sensitivity
-long_batch = VideoActionBatch(video=batch.video, actions=acts)
+acts.game_mouse_sensitivity = torch.full((1,), float("nan"), device=dev)
+batch = VideoActionBatch(video=video, actions=acts)
+model.codec.preprocess_batch(batch)
+long_batch = batch
+print(f"Paired seed/actions: {a.match}, {SH}, {source_fps} -> {fps} fps", flush=True)
 
 stats = []
 with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
@@ -87,7 +95,7 @@ with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
             stats.append(s)
             print("  t={t:5.1f}s  std={std:.3f}  absmax={absmax:7.2f}  dz={dz:.4f}".format(**s), flush=True)
     wall = time.perf_counter()-t0
-    print(f"rollout {N} latents in {wall:.1f}s = {wall/N*1000:.1f} ms/latent", flush=True)
+    print(f"rollout {N} latents in {wall:.1f}s = {wall/(N-nctx)*1000:.1f} ms/latent", flush=True)
     vid = torch.cat([model.decode_to_video(z_t[:, i:i+20]).float().cpu() for i in range(0,N,20)],dim=1)
 
 os.makedirs(a.out, exist_ok=True)
@@ -97,5 +105,9 @@ ff = subprocess.Popen(["ffmpeg","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{
                        "-i","-","-c:v","libx264","-pix_fmt","yuv420p","-crf","18",f"{a.out}/dream_{tag}.mp4"],
                       stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 ff.stdin.write(fr.tobytes()); ff.stdin.close(); ff.wait()
-json.dump(stats, open(f"{a.out}/stats_{tag}.json","w"), indent=2)
+json.dump({"checkpoint": str(CK), "match_id": a.match, "shard": str(SH),
+           "seed_seconds": nctx * td / fps, "generated_seconds": (N - nctx) * td / fps,
+           "action_downsampling": "OR over source frames, same as training",
+           "decoder_chunk_latents": 20, "stats": stats},
+          open(f"{a.out}/stats_{tag}.json", "w"), indent=2)
 print(f"WROTE {a.out}/dream_{tag}.mp4 ({T} frames, {T/20:.1f}s)", flush=True)

@@ -1,9 +1,8 @@
 """Play inside the Melee world model. WebSocket server: keypresses in, dreamed frames out.
 
 One client message = one denoise_streaming call = 1 latent = 2 video frames = 100 ms of game time.
-Measured 81 ms/latent at 4 diffusion steps on a 5090, so this runs real time on the pod itself.
-Every frame is also written to an mp4 server-side, so the recording is clean at a true 20 fps
-regardless of how laggy the network is between the browser and the pod.
+Every generated frame is written to an mp4 at a nominal 20 fps. That playback rate
+is not measured interactive throughput; report browser receipt and server timings separately.
 
   python play_server.py [--steps 4] [--port 8765]
   then tunnel:  ssh -N -L 8765:localhost:8765 root@<pod> -p <port>
@@ -18,8 +17,11 @@ import eval_world_model_offline as E
 from mira.inference.loading import load_world_model
 from mira.data.batch import VideoActionBatch
 from mira.world_model.actions_config import ActionTensors
+from eval_utils import action_span, decode_latest
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--checkpoint", type=Path, default=Path("/workspace/wm_run/checkpoint-100000/checkpoint.pth"))
+ap.add_argument("--decode-history", type=int, default=1, help="Latents decoded together, including newest; compare before increasing")
 ap.add_argument("--steps", type=int, default=4)
 ap.add_argument("--port", type=int, default=8765)
 ap.add_argument("--noise", type=float, default=0.0)
@@ -27,9 +29,10 @@ ap.add_argument("--max-latents", type=int, default=1200, help="KV cache ceiling;
 ap.add_argument("--out", type=str, default="/workspace/play")
 A = ap.parse_args()
 
-CK = Path("/workspace/wm_run/checkpoint-100000/checkpoint.pth"); DEV = torch.device("cuda")
-cfg = E.load_run_config(CK)
-model, _ = load_world_model(CK, device=DEV); model = model.eval()
+if A.decode_history < 1:
+    ap.error("--decode-history must be positive")
+CK = A.checkpoint; DEV = torch.device("cuda")
+model, cfg = load_world_model(CK, device=DEV); model = model.eval()
 TD, ATD = model.temporal_downsampling, model.action_temporal_downsampling
 NCTX, WIN = model.n_context_latents, model.n_context_latents + 1
 KEYS = list(model.config.actions.valid_keys)
@@ -56,13 +59,7 @@ REC = subprocess.Popen(
 class Dream:
     """Holds the rolling latent buffer + streaming KV cache for one play session.
 
-    Two known limits, both needing a live pod to change safely:
-      * reset() zeroes the whole key_presses buffer, including the NCTX slots that back the
-        seeded context latents. Those frames show real in-game motion, so for the first WIN
-        steps of a session, and again after every re-seed, the model is told nothing was
-        pressed while it looks at motion. _seed_batch.actions.key_presses holds the real ones.
-      * REC is one module-level ffmpeg pipe while a Dream is created per connection, so two
-        simultaneous clients interleave into one mp4. Single-player is the intended use.
+    The recording pipe is shared; run one browser client per server process.
     """
 
     def __init__(self):
@@ -77,6 +74,11 @@ class Dream:
         self.acts = ActionTensors(config=model.config.actions, batch_size=1)
         self.acts.key_presses = torch.zeros((1, A.max_latents * ATD + ATD), dtype=torch.int32, device=DEV)[..., None].repeat(1, 1, len(KEYS))
         self.acts.mouse_movements = torch.zeros((1, A.max_latents * ATD + ATD, 2), dtype=torch.float32, device=DEV)
+        # Preserve the observed seed's controller history. The first live action
+        # overwrites the action span conditioning the first generated latent.
+        seed_steps = NCTX * ATD
+        self.acts.key_presses[:, :seed_steps] = _seed_batch.actions.key_presses[:, :seed_steps]
+        self.acts.mouse_movements[:, :seed_steps] = _seed_batch.actions.mouse_movements[:, :seed_steps]
         self.acts.game_mouse_sensitivity = _seed_batch.actions.game_mouse_sensitivity
         print(f"[reset] fresh dream seeded from a real clip", flush=True)
 
@@ -89,8 +91,9 @@ class Dream:
         for k in pressed:
             if k in KEYS:
                 v[KEYS.index(k)] = 1
-        lo = (self.i + WIN - 1) * ATD
-        self.acts.key_presses[:, lo:lo + ATD + 1] = v
+        lo, hi = action_span(self.i + WIN - 1, ATD)
+        self.acts.key_presses[:, lo:hi] = v
+        self.last_applied = [KEYS[k] for k in self.acts.key_presses[0, lo].nonzero().flatten().tolist()]
 
         with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
             off = ATD - 1
@@ -99,8 +102,7 @@ class Dream:
             self.z[:, self.i:self.i + WIN], self.kv = model.denoise_streaming(
                 self.z[:, self.i:self.i + WIN], a_enc, n_diffusion_steps=A.steps,
                 noise_level=A.noise, streaming_kv_caches=self.kv, schedule_type="linear")
-            new = self.z[:, self.i + WIN - 1: self.i + WIN]
-            vid = model.decode_to_video(new).float()[0].clamp(0, 1)
+            vid = decode_latest(model, self.z, self.i + WIN - 1, A.decode_history).float()[0].clamp(0, 1)
         self.i += 1
         return vid
 
@@ -114,7 +116,14 @@ def to_jpegs(vid: torch.Tensor) -> list[bytes]:
     return out
 
 
+ACTIVE_CLIENT = None
+
 async def handler(ws):
+    global ACTIVE_CLIENT
+    previous = ACTIVE_CLIENT
+    ACTIVE_CLIENT = ws
+    if previous is not None and previous is not ws:
+        await previous.close(code=1000, reason="Another demo tab connected")
     dream, n, t0 = Dream(), 0, time.perf_counter()
     print("[client connected]", flush=True)
     try:
@@ -124,18 +133,22 @@ async def handler(ws):
                 dream.reset(); continue
             t = time.perf_counter()
             vid = dream.step(m.get("keys", []))
-            ms = (time.perf_counter() - t) * 1000
             n += 1
             # One frame per step, not three. Three separate sends cost extra round trips over a
             # 146 ms link, which dominated everything: header | jpeg0 | jpeg1 in a single message.
             a, b = to_jpegs(vid)
+            ms = (time.perf_counter() - t) * 1000
             hdr = json.dumps({"step": n, "ms": round(ms, 1),
-                              "dream_s": round(dream.i * TD / 20, 1)}).encode()
+                              "dream_s": round(dream.i * TD / 20, 1),
+                              "input_t": m.get("t"),
+                              "applied_keys": dream.last_applied}).encode()
             await ws.send(len(hdr).to_bytes(4, "big") + hdr
                           + len(a).to_bytes(4, "big") + a + b)
             if n % 50 == 0:
                 print(f"  step {n}  {ms:.0f} ms/latent  dream t={dream.i*TD/20:.1f}s", flush=True)
     finally:
+        if ACTIVE_CLIENT is ws:
+            ACTIVE_CLIENT = None
         print(f"[client gone] {n} steps in {time.perf_counter()-t0:.0f}s", flush=True)
 
 

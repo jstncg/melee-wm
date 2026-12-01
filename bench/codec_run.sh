@@ -1,12 +1,19 @@
 #!/usr/bin/env bash
-# Full codec run. Env: HF_TOKEN, RUNPOD_API_KEY, POD_ID. Logs: /workspace/bench.log, /workspace/codec_run.log
+# Full codec run. Env: HF_TOKEN. Never automatically stops or deletes the pod. Logs: /workspace/bench.log, /workspace/codec_run.log
 # Resume: if /workspace/codec_run has a checkpoint, MIRA auto-resumes. On a fresh pod, set RESUME_FROM_HF=1 to warm-start from the HF weights.
 set -u
 LOG=/workspace/bench.log; log() { echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
 export PATH=$HOME/.pixi/bin:$HOME/.local/bin:$PATH PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True RS_DINO_WEIGHTS_DIR=/workspace/melee/weights
 REPO=justincg/melee-fox-falcon-bf; OUT=/workspace/codec_run; STEPS=${STEPS:-100001}
 hf_up() { pixi run python -c "import os,sys; from huggingface_hub import HfApi; HfApi(token=os.environ['HF_TOKEN']).upload_file(path_or_fileobj=sys.argv[1], path_in_repo=sys.argv[2], repo_id='$REPO', repo_type='dataset'); print('up', sys.argv[2])" "$1" "$2" >> $LOG 2>&1; }
-finish() { log "FINISH $1"; hf_up /workspace/bench.log bench/codec/bench.log; hf_up /workspace/codec_run.log bench/codec/codec_run.log; runpodctl config --apiKey "$RUNPOD_API_KEY" >/dev/null 2>&1; runpodctl remove pod "$POD_ID" >> $LOG 2>&1; }
+finish() {
+  log "FINISH $1"
+  hf_up /workspace/bench.log bench/codec/bench.log || log "WARNING bench log upload failed"
+  hf_up /workspace/codec_run.log bench/codec/codec_run.log || log "WARNING training log upload failed"
+  # Never delete the only remaining copy of weights, including after a failed upload.
+  log "Pod left running. Verify checkpoint backup, then stop it manually to end compute charges."
+}
+
 
 until grep -q "pixi setup exit" $LOG; do sleep 15; done
 cd /workspace/mira

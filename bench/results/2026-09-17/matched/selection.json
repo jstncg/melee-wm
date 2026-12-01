@@ -1,0 +1,137 @@
+{
+  "rule": "First three different matches in shard order, chunk >=2, both grounded at source frame 113, |x|<50, |y|<1, separated by >20 game units. No generated output inspected during selection.",
+  "clips": [
+    {
+      "match_id": "g00001",
+      "chunk": 10,
+      "stem": "g00001_c00010",
+      "source": "21_59_59 Captain Falcon + [1DER] Fox (BF)",
+      "at_seed_boundary": {
+        "p1": {
+          "percent": 72.52999877929688,
+          "stocks": 4.0,
+          "x": 20.386999130249023,
+          "y": 0.0,
+          "direction": -1.0,
+          "airborne": 0.0,
+          "action_state": 349.0,
+          "l_cancel": 0.0
+        },
+        "p2": {
+          "percent": 41.130001068115234,
+          "stocks": 3.0,
+          "x": -11.777999877929688,
+          "y": 0.0,
+          "direction": -1.0,
+          "airborne": 0.0,
+          "action_state": 15.0,
+          "l_cancel": 0.0
+        }
+      },
+      "meta": {
+        "match_id": "g00001",
+        "chunk": 10,
+        "stage": 31,
+        "players": [
+          {
+            "port": 1,
+            "character": 0
+          },
+          {
+            "port": 2,
+            "character": 2
+          }
+        ],
+        "n_frames": 10102
+      }
+    },
+    {
+      "match_id": "g00003",
+      "chunk": 11,
+      "stem": "g00003_c00011",
+      "source": "22_03_12 Captain Falcon + Fox (BF)",
+      "at_seed_boundary": {
+        "p1": {
+          "percent": 136.92999267578125,
+          "stocks": 4.0,
+          "x": -7.803999900817871,
+          "y": 0.0,
+          "direction": -1.0,
+          "airborne": 0.0,
+          "action_state": 20.0,
+          "l_cancel": 0.0
+        },
+        "p2": {
+          "percent": 79.0199966430664,
+          "stocks": 4.0,
+          "x": 41.39799880981445,
+          "y": 0.0,
+          "direction": -1.0,
+          "airborne": 0.0,
+          "action_state": 20.0,
+          "l_cancel": 0.0
+        }
+      },
+      "meta": {
+        "match_id": "g00003",
+        "chunk": 11,
+        "stage": 31,
+        "players": [
+          {
+            "port": 1,
+            "character": 0
+          },
+          {
+            "port": 2,
+            "character": 2
+          }
+        ],
+        "n_frames": 12901
+      }
+    },
+    {
+      "match_id": "g00004",
+      "chunk": 18,
+      "stem": "g00004_c00018",
+      "source": "22_05_43 [XIU] Fox + Captain Falcon (BF)",
+      "at_seed_boundary": {
+        "p1": {
+          "percent": 18.0,
+          "stocks": 3.0,
+          "x": -43.92100143432617,
+          "y": 0.0,
+          "direction": 1.0,
+          "airborne": 0.0,
+          "action_state": 20.0,
+          "l_cancel": 0.0
+        },
+        "p2": {
+          "percent": 62.7400016784668,
+          "stocks": 3.0,
+          "x": -18.389999389648438,
+          "y": 0.0,
+          "direction": 1.0,
+          "airborne": 0.0,
+          "action_state": 179.0,
+          "l_cancel": 0.0
+        }
+      },
+      "meta": {
+        "match_id": "g00004",
+        "chunk": 18,
+        "stage": 31,
+        "players": [
+          {
+            "port": 0,
+            "character": 2
+          },
+          {
+            "port": 1,
+            "character": 0
+          }
+        ],
+        "n_frames": 9955
+      }
+    }
+  ]
+}

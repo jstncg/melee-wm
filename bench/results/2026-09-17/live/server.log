@@ -1,0 +1,71 @@
+loaded. window=20 latents, 2 video frames/latent, 32 keys, 2 steps
+listening on :8765  recording -> /workspace/results/live/session_022810.mp4
+[reset] fresh dream seeded from a real clip
+[client connected]
+  step 50  100 ms/latent  dream t=5.0s
+  step 100  99 ms/latent  dream t=10.0s
+  step 150  103 ms/latent  dream t=15.0s
+  step 200  100 ms/latent  dream t=20.0s
+[reset] fresh dream seeded from a real clip
+  step 250  100 ms/latent  dream t=1.5s
+  step 300  99 ms/latent  dream t=6.5s
+  step 350  99 ms/latent  dream t=11.5s
+  step 400  99 ms/latent  dream t=16.5s
+  step 450  99 ms/latent  dream t=21.5s
+[client gone] 469 steps in 52s
+connection handler failed
+Traceback (most recent call last):
+  File "/workspace/eval-env/lib/python3.12/site-packages/websockets/asyncio/server.py", line 747, in protocol_handler
+    await handler(connection)
+  File "/workspace/bench/play_server.py", line 136, in handler
+    await ws.send(len(hdr).to_bytes(4, "big") + hdr
+  File "/workspace/eval-env/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 480, in send
+    async with self.send_context():
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/eval-env/lib/python3.12/site-packages/websockets/asyncio/connection.py", line 960, in send_context
+    raise self.protocol.close_exc from original_exc
+websockets.exceptions.ConnectionClosedOK: received 1001 (going away); then sent 1001 (going away)
+[reset] fresh dream seeded from a real clip
+[client connected]
+  step 50  99 ms/latent  dream t=5.0s
+  step 100  99 ms/latent  dream t=10.0s
+  step 150  99 ms/latent  dream t=15.0s
+  step 200  114 ms/latent  dream t=20.0s
+  step 250  115 ms/latent  dream t=25.0s
+  step 300  104 ms/latent  dream t=30.0s
+[client gone] 315 steps in 35s
+[reset] fresh dream seeded from a real clip
+[client connected]
+  step 50  101 ms/latent  dream t=5.0s
+  step 100  101 ms/latent  dream t=10.0s
+  step 150  107 ms/latent  dream t=15.0s
+  step 200  117 ms/latent  dream t=20.0s
+  step 250  116 ms/latent  dream t=25.0s
+  step 300  101 ms/latent  dream t=30.0s
+[reset] fresh dream seeded from a real clip
+[client gone] 301 steps in 35s
+recording written: /workspace/results/live/session_022810.mp4
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/bench/play_server.py", line 147, in main
+    await asyncio.Future()
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/bench/play_server.py", line 150, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt

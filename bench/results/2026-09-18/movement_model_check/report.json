@@ -1,0 +1,23 @@
+{
+  "clip": "g00006_c00013",
+  "context_frames": 38,
+  "generated_frames": 28,
+  "arms": {
+    "source": {
+      "pixel_mae_vs_source": 0.0
+    },
+    "codec": {
+      "pixel_mae_vs_source": 0.026281001046299934
+    },
+    "recorded": {
+      "pixel_mae_vs_source": 0.0833418071269989
+    },
+    "neutral_horizontal": {
+      "pixel_mae_vs_source": 0.09684842824935913
+    },
+    "opposite_horizontal": {
+      "pixel_mae_vs_source": 0.09819668531417847
+    }
+  },
+  "note": "All controls except P1 horizontal direction remain recorded. Equal noise seed per arm. Pixel error is not a control-success metric."
+}

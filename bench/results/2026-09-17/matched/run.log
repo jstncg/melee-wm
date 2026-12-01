@@ -1,0 +1,177 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: eval-env
+Activate with: source eval-env/bin/activate
+Using Python 3.12.3 environment at: eval-env
+Resolved 84 packages in 1.06s
+   Building mira @ file:///workspace/mira
+Downloading sympy (6.0MiB)
+Downloading pygments (1.2MiB)
+Downloading plotly (9.2MiB)
+Downloading nvidia-nvjitlink-cu12 (37.4MiB)
+Downloading hf-xet (4.3MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading wandb (24.9MiB)
+Downloading matplotlib (9.4MiB)
+Downloading triton (148.4MiB)
+Downloading nvidia-cusolver-cu12 (255.1MiB)
+Downloading numpy (15.9MiB)
+Downloading torch (846.8MiB)
+Downloading pillow (6.6MiB)
+Downloading nvidia-cusparse-cu12 (274.9MiB)
+Downloading nvidia-cufft-cu12 (184.2MiB)
+Downloading nvidia-cusparselt-cu12 (273.9MiB)
+Downloading torchvision (8.2MiB)
+Downloading torchcodec (9.0MiB)
+Downloading nvidia-nccl-cu12 (307.4MiB)
+Downloading nvidia-curand-cu12 (60.7MiB)
+Downloading nvidia-cudnn-cu12 (674.0MiB)
+Downloading nvidia-cublas-cu12 (566.8MiB)
+Downloading networkx (2.0MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (84.0MiB)
+Downloading nvidia-cuda-cupti-cu12 (9.8MiB)
+Downloading fonttools (5.2MiB)
+Downloading scipy (33.7MiB)
+Downloading nvidia-cufile-cu12 (1.1MiB)
+   Building antlr4-python3-runtime==4.9.3
+ Downloading nvidia-cufile-cu12
+ Downloading kiwisolver
+      Built antlr4-python3-runtime==4.9.3
+      Built mira @ file:///workspace/mira
+ Downloading pydantic-core
+ Downloading pygments
+ Downloading networkx
+ Downloading hf-xet
+ Downloading fonttools
+ Downloading pillow
+ Downloading torchvision
+ Downloading nvidia-cuda-cupti-cu12
+ Downloading torchcodec
+ Downloading sympy
+ Downloading matplotlib
+ Downloading plotly
+ Downloading numpy
+ Downloading nvidia-nvjitlink-cu12
+ Downloading scipy
+ Downloading nvidia-curand-cu12
+ Downloading wandb
+ Downloading nvidia-cuda-nvrtc-cu12
+ Downloading triton
+ Downloading nvidia-cufft-cu12
+ Downloading nvidia-cusolver-cu12
+ Downloading nvidia-cusparselt-cu12
+ Downloading nvidia-cusparse-cu12
+ Downloading nvidia-nccl-cu12
+ Downloading nvidia-cublas-cu12
+ Downloading nvidia-cudnn-cu12
+ Downloading torch
+Prepared 83 packages in 41.12s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 84 packages in 1m 20s
+ + annotated-types==0.8.0
+ + antlr4-python3-runtime==4.9.3
+ + anyio==4.15.1
+ + certifi==2026.7.22
+ + charset-normalizer==3.5.1
+ + click==8.5.0
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + einops==0.8.2
+ + filelock==4.0.0
+ + fonttools==4.65.0
+ + fsspec==2026.7.0
+ + googleapis-common-protos==1.75.3
+ + h11==0.16.0
+ + hf-xet==1.6.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + huggingface-hub==1.32.0
+ + hydra-core==1.3.7
+ + idna==3.20
+ + jinja2==3.1.6
+ + kiwisolver==1.5.1
+ + lightning-utilities==0.15.3
+ + lpips==0.1.4
+ + markdown-it-py==4.2.0
+ + markupsafe==3.0.3
+ + matplotlib==3.11.2
+ + mdurl==0.1.2
+ + mira==0.0.1 (from file:///workspace/mira)
+ + mpmath==1.3.0
+ + narwhals==2.26.0
+ + networkx==3.6.1
+ + numpy==2.5.3
+ + nvidia-cublas-cu12==12.8.4.1
+ + nvidia-cuda-cupti-cu12==12.8.90
+ + nvidia-cuda-nvrtc-cu12==12.8.93
+ + nvidia-cuda-runtime-cu12==12.8.90
+ + nvidia-cudnn-cu12==9.10.2.21
+ + nvidia-cufft-cu12==11.3.3.83
+ + nvidia-cufile-cu12==1.13.1.3
+ + nvidia-curand-cu12==10.3.9.90
+ + nvidia-cusolver-cu12==11.7.3.90
+ + nvidia-cusparse-cu12==12.5.8.93
+ + nvidia-cusparselt-cu12==0.7.1
+ + nvidia-nccl-cu12==2.27.3
+ + nvidia-nvjitlink-cu12==12.8.93
+ + nvidia-nvtx-cu12==12.8.90
+ + omegaconf==2.3.1
+ + opentelemetry-api==1.44.0
+ + opentelemetry-exporter-otlp-proto-common==1.44.0
+ + opentelemetry-exporter-otlp-proto-http==1.44.0
+ + opentelemetry-proto==1.44.0
+ + opentelemetry-sdk==1.44.0
+ + opentelemetry-semantic-conventions==0.65b0
+ + packaging==26.3
+ + pillow==12.3.0
+ + platformdirs==4.11.9
+ + plotly==7.1.0
+ + protobuf==7.36.1
+ + pydantic==2.13.5
+ + pydantic-core==2.46.5
+ + pygments==2.21.0
+ + pyparsing==3.3.2
+ + python-dateutil==2.9.0.post0
+ + pytorch-fid==0.3.0
+ + pyyaml==6.0.3
+ + requests==2.34.2
+ + rich==15.0.0
+ + scipy==1.18.1
+ + setuptools==84.0.0
+ + six==1.17.0
+ + sympy==1.14.0
+ + termcolor==3.3.0
+ + torch==2.8.0
+ + torchcodec==0.16.0
+ + torchmetrics==1.9.0
+ + torchvision==0.23.0
+ + tqdm==4.70.1
+ + triton==3.4.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + urllib3==2.8.0
+ + wandb==0.30.0
+ + xxhash==4.0.1
+Using Python 3.12.3 environment at: eval-env
+Resolved 1 package in 62ms
+Downloading torchcodec (1.4MiB)
+ Downloading torchcodec
+Prepared 1 package in 90ms
+Uninstalled 1 package in 142ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 1 package in 541ms
+ - torchcodec==0.16.0
+ + torchcodec==0.7.0
+RESTORE bench/codec/codec_config.yaml
+RESTORE bench/codec/checkpoint.pth
+RESTORE shards/test/shard-00000.tar
+RESTORE wm/checkpoint.pth
+RESTORE wm/world_model_config.yaml
+Downloading: "https://github.com/facebookresearch/dinov3/zipball/main" to /root/.cache/torch/hub/main.zip
+{"clip": "g00001_c00010", "metrics": {"dream2": {"mae_vs_source_generated_frames": 0.10319390147924423, "mae_vs_codec_generated_frames": 0.09689921885728836}, "dream4": {"mae_vs_source_generated_frames": 0.10547899454832077, "mae_vs_codec_generated_frames": 0.09934688359498978}, "real_history2": {"mae_vs_source_generated_frames": 0.05541891232132912, "mae_vs_codec_generated_frames": 0.0439612902700901}}, "seconds": {"2": 1.903425319120288, "4": 2.262009918689728}}
+{"clip": "g00003_c00011", "metrics": {"dream2": {"mae_vs_source_generated_frames": 0.10118462145328522, "mae_vs_codec_generated_frames": 0.0957682654261589}, "dream4": {"mae_vs_source_generated_frames": 0.10098389536142349, "mae_vs_codec_generated_frames": 0.0953979641199112}, "real_history2": {"mae_vs_source_generated_frames": 0.04341448098421097, "mae_vs_codec_generated_frames": 0.032423604279756546}}, "seconds": {"2": 1.489252170547843, "4": 2.3877290952950716}}
+{"clip": "g00004_c00018", "metrics": {"dream2": {"mae_vs_source_generated_frames": 0.10417997092008591, "mae_vs_codec_generated_frames": 0.09762857854366302}, "dream4": {"mae_vs_source_generated_frames": 0.10934403538703918, "mae_vs_codec_generated_frames": 0.10317245125770569}, "real_history2": {"mae_vs_source_generated_frames": 0.056282833218574524, "mae_vs_codec_generated_frames": 0.04373444244265556}}, "seconds": {"2": 1.3885116949677467, "4": 2.304307200945914}}

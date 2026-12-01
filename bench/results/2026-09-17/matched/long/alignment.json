@@ -1,0 +1,217 @@
+{
+  "checks": [
+    {
+      "stem": "g00001_c00010",
+      "players": [
+        {
+          "port": 1,
+          "character": 0
+        },
+        {
+          "port": 2,
+          "character": 2
+        }
+      ],
+      "first_replay_frame_id": -123,
+      "chunk_start_array_index": 2400,
+      "chunk_start_replay_frame_id": 2277,
+      "source_actions_match_reparse": true,
+      "physics_max_abs_error": 0.0004978179931640625,
+      "replay_n_frames": 10102,
+      "packaged_n_frames": 10102,
+      "frame_ids_contiguous": true,
+      "post_frame_character_codes": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "opposite_axis_bits_after_or_pooling": [
+        {
+          "slot_20hz": 40,
+          "axis": "P1_joy_x"
+        },
+        {
+          "slot_20hz": 47,
+          "axis": "P1_joy_x"
+        },
+        {
+          "slot_20hz": 68,
+          "axis": "P1_joy_x"
+        }
+      ],
+      "input_information_note": "OR pooling preserves button occurrences but can merge opposite stick directions from different source frames. Analog magnitudes are already quantized in the parser.",
+      "axis_merge_example": {
+        "axis": "P1_joy_x",
+        "source_frame_indices": [
+          120,
+          121,
+          122
+        ],
+        "source_directions": [
+          [
+            "P1_joy_x_neg"
+          ],
+          [],
+          [
+            "P1_joy_x_pos"
+          ]
+        ]
+      }
+    },
+    {
+      "stem": "g00003_c00011",
+      "players": [
+        {
+          "port": 1,
+          "character": 0
+        },
+        {
+          "port": 2,
+          "character": 2
+        }
+      ],
+      "first_replay_frame_id": -123,
+      "chunk_start_array_index": 2640,
+      "chunk_start_replay_frame_id": 2517,
+      "source_actions_match_reparse": true,
+      "physics_max_abs_error": 0.0004940032958984375,
+      "replay_n_frames": 12901,
+      "packaged_n_frames": 12901,
+      "frame_ids_contiguous": true,
+      "post_frame_character_codes": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "opposite_axis_bits_after_or_pooling": [
+        {
+          "slot_20hz": 14,
+          "axis": "P1_joy_x"
+        },
+        {
+          "slot_20hz": 36,
+          "axis": "P1_joy_x"
+        },
+        {
+          "slot_20hz": 50,
+          "axis": "P2_joy_x"
+        },
+        {
+          "slot_20hz": 53,
+          "axis": "P1_joy_x"
+        },
+        {
+          "slot_20hz": 67,
+          "axis": "P1_joy_x"
+        }
+      ],
+      "input_information_note": "OR pooling preserves button occurrences but can merge opposite stick directions from different source frames. Analog magnitudes are already quantized in the parser.",
+      "axis_merge_example": {
+        "axis": "P1_joy_x",
+        "source_frame_indices": [
+          42,
+          43,
+          44
+        ],
+        "source_directions": [
+          [
+            "P1_joy_x_pos"
+          ],
+          [
+            "P1_joy_x_neg"
+          ],
+          [
+            "P1_joy_x_neg"
+          ]
+        ]
+      }
+    },
+    {
+      "stem": "g00004_c00018",
+      "players": [
+        {
+          "port": 0,
+          "character": 2
+        },
+        {
+          "port": 1,
+          "character": 0
+        }
+      ],
+      "first_replay_frame_id": -123,
+      "chunk_start_array_index": 4320,
+      "chunk_start_replay_frame_id": 4197,
+      "source_actions_match_reparse": true,
+      "physics_max_abs_error": 0.0004994869232177734,
+      "replay_n_frames": 9955,
+      "packaged_n_frames": 9955,
+      "frame_ids_contiguous": true,
+      "post_frame_character_codes": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "opposite_axis_bits_after_or_pooling": [
+        {
+          "slot_20hz": 7,
+          "axis": "P1_joy_x"
+        }
+      ],
+      "input_information_note": "OR pooling preserves button occurrences but can merge opposite stick directions from different source frames. Analog magnitudes are already quantized in the parser.",
+      "axis_merge_example": {
+        "axis": "P1_joy_x",
+        "source_frame_indices": [
+          21,
+          22,
+          23
+        ],
+        "source_directions": [
+          [
+            "P1_joy_x_pos"
+          ],
+          [
+            "P1_joy_x_pos"
+          ],
+          [
+            "P1_joy_x_neg"
+          ]
+        ]
+      }
+    }
+  ],
+  "limitation": "Reparse validates input/state packaging, not original Dolphin render frame synchronization. Character/port ordering follows peppi frames.ports; raw port IDs are zero based.",
+  "visual_spot_check": {
+    "frames_per_clip": [
+      0,
+      113,
+      180,
+      239
+    ],
+    "method": "Compare source contact sheets with replay timer, character identities, positions and HUD state.",
+    "finding": "Gross timeline/player order are consistent on these three clips. A recent damage update in g00001 at frame 180 is not immediately reflected in the displayed HUD, so HUD alone is not a frame-exact alignment oracle.",
+    "limitation": "Does not prove frame-perfect synchronization or alignment across all training matches. A renderer/frame-ID overlay would be needed to close remaining sub-frame/one-frame uncertainty."
+  },
+  "player_labels": {
+    "g00001_c00010": {
+      "P1": "Captain Falcon",
+      "P2": "Fox"
+    },
+    "g00003_c00011": {
+      "P1": "Captain Falcon",
+      "P2": "Fox"
+    },
+    "g00004_c00018": {
+      "P1": "Fox",
+      "P2": "Captain Falcon"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "case": 0,
+    "match": "g00006",
+    "start": 3114,
+    "player": 1,
+    "direction": -1,
+    "frames": 64,
+    "generated_frames": 24,
+    "pixel_mae": 0.09228391945362091
+  },
+  {
+    "case": 1,
+    "match": "g00001",
+    "start": 9666,
+    "player": 1,
+    "direction": -1,
+    "frames": 64,
+    "generated_frames": 24,
+    "pixel_mae": 0.08100493997335434
+  },
+  {
+    "case": 2,
+    "match": "g00006",
+    "start": 990,
+    "player": 1,
+    "direction": 1,
+    "frames": 64,
+    "generated_frames": 24,
+    "pixel_mae": 0.06814823299646378
+  },
+  {
+    "case": 3,
+    "match": "g00003",
+    "start": 5712,
+    "player": 1,
+    "direction": 1,
+    "frames": 64,
+    "generated_frames": 24,
+    "pixel_mae": 0.08875826001167297
+  },
+  {
+    "case": 4,
+    "match": "g00008",
+    "start": 5406,
+    "player": 2,
+    "direction": -1,
+    "frames": 64,
+    "generated_frames": 24,
+    "pixel_mae": 0.058612480759620667
+  },
+  {
+    "case": 5,
+    "match": "g00009",
+    "start": 9177,
+    "player": 2,
+    "direction": -1,
+    "frames": 60,
+    "generated_frames": 22,
+    "pixel_mae": 0.05489823594689369
+  },
+  {
+    "case": 6,
+    "match": "g00017",
+    "start": 8637,
+    "player": 2,
+    "direction": 1,
+    "frames": 64,
+    "generated_frames": 24,
+    "pixel_mae": 0.0691164880990982
+  },
+  {
+    "case": 7,
+    "match": "g00000",
+    "start": 2820,
+    "player": 2,
+    "direction": 1,
+    "frames": 64,
+    "generated_frames": 24,
+    "pixel_mae": 0.07413262873888016
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "train": {
+    "matches": 714,
+    "hours": 29.282222222222224,
+    "nonzero_recorded_offsets": 0
+  },
+  "test": {
+    "matches": 40,
+    "hours": 1.6144444444444443,
+    "nonzero_recorded_offsets": 0
+  },
+  "source_filename_overlap": [],
+  "tested_action_source": {
+    "match_id": "g00001",
+    "n_players": 1,
+    "chunk_frames": [
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240
+    ],
+    "arena": "stage31",
+    "npz_frames": 10102,
+    "mp4_frames": 10101,
+    "offset": 0,
+    "perspectives": [
+      {
+        "player_id": 0,
+        "team": 0,
+        "frames": 10080,
+        "duration": 168.0,
+        "recording_offset_sec": 0.0,
+        "anchors": []
+      }
+    ],
+    "shard": "shard-00000.tar",
+    "source": "21_59_59 Captain Falcon + [1DER] Fox (BF)"
+  },
+  "limitation": "Index membership and action tensor timing verified; original replay-render synchronization has not been empirically validated. Original training dataset revision unknown."
+}

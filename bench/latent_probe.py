@@ -1,15 +1,11 @@
-"""Do the LATENTS encode the characters, or does the encoder already throw them away?
+"""Correlation of latent energy and motion, a descriptive diagnostic only.
 
-Decides the cheapest viable fix:
-  correlation high -> characters ARE in the latent, the decoder just fails to render them
-                      -> decoder-only fine-tune, latents unchanged, WORLD MODEL SURVIVES
-  correlation low  -> the encoder/bottleneck discarded them
-                      -> encoder must be retrained, which forces a world-model retrain too
-Compares, per latent cell, the latent's activation energy against how much that cell's pixels move.
+Low correlation cannot establish that character information is absent.
 """
 import sys, json, torch, numpy as np
 sys.path.insert(0, "/workspace/pyextra")
 import torch.nn.functional as F
+from eval_utils import encode_probe, pool_motion
 from mira.codec.codec_model import VideoCodec
 from mira.data.training_loader import create_loader
 
@@ -22,15 +18,12 @@ loader = create_loader("/workspace/melee/shards/test", clip_len=vc.timesteps, ta
                        n_players=1, batch_size=1, num_workers=2, shuffle=False, infinite=False,
                        frame_size=(vc.height, vc.width), valid_keys=keys, exclude_replays=True)
 
-def to01(v): return ((v + 1) / 2 if float(v.min()) < -0.05 else v).clamp(0, 1)
 cors, n = [], 0
 for batch, _ in loader:
     if n >= 20: break
     batch = batch.to("cuda")
     with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
-        _, enc = m.encode(batch.video, trim_video=False)
-        z = enc.z.float()                                  # (b,t,c,h,w)
-        x = to01(batch.video.float())
+        x, z = encode_probe(m, batch)
     while x.dim() > 4: x = x[0]
     while z.dim() > 4: z = z[0]
     T, C, H, W = z.shape
@@ -38,8 +31,8 @@ for batch, _ in loader:
     energy = z.pow(2).mean(1)                              # (t,h,w)
     mot = (x[1:] - x[:-1]).abs().mean(1, keepdim=True)     # (T-1,1,H,W)
     mot = F.adaptive_avg_pool2d(mot, (H, W))[:, 0]         # (T-1,h,w)
-    k = min(energy.shape[0], mot.shape[0])
-    e, mo = energy[:k].flatten(), mot[:k].flatten()
+    mot = pool_motion(mot, T, m.temporal_downsampling)
+    e, mo = energy.flatten(), mot.flatten()
     e = (e - e.mean()) / e.std().clamp(min=1e-8)
     mo = (mo - mo.mean()) / mo.std().clamp(min=1e-8)
     cors.append(float((e * mo).mean()))
@@ -48,7 +41,6 @@ for batch, _ in loader:
 c = float(np.mean(cors))
 print(f"\nlatent grid {H}x{W}, {n} clips")
 print(f"correlation(latent energy, pixel motion) = {c:+.3f}")
-print("interpretation:", "characters ARE represented -> decoder-only fix, WM survives" if c > 0.15
-      else ("weak/none -> encoder discarded them, WM retrain needed" if c < 0.05 else "ambiguous"))
+print("Descriptive correlation only; this cannot determine whether the encoder discarded characters.")
 json.dump({"correlation": c, "per_clip": cors, "grid": [H, W]},
           open("/workspace/latent_probe.json", "w"), indent=2)
